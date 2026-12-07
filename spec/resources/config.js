@@ -21,7 +21,7 @@ async function loadTurtle() {
 var respecConfig = {
     // check https://respec.org/docs/ for the meaning of these keys
     preProcess: [loadTurtle],
-    prevVersion: "https://kg-construct.github.io/rml-fnml/spec/docs/20260202/",
+    prevVersion: "https://kg-construct.github.io/rml-fnml/spec/docs/20260316/",
     authors: [
         {
             name: "Ben De Meester",

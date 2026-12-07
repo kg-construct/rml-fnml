@@ -1,0 +1,1706 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.7.3">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+span.example-title{text-transform:none}
+:is(aside,div).example,div.illegal-example{padding:.5em;margin:1em 0;position:relative;clear:both}
+div.illegal-example{color:red}
+div.illegal-example p{color:#000}
+aside.example div.example{border-left-width:.1em;border-color:#999;background:#fff}
+</style>
+<style>
+.issue-label{text-transform:initial}
+.warning>p:first-child{margin-top:0}
+.warning{padding:.5em;border-left-width:.5em;border-left-style:solid}
+span.warning{padding:.1em .5em .15em}
+.issue.closed span.issue-number{text-decoration:line-through}
+.issue.closed span.issue-number::after{content:" (Closed)";font-size:smaller}
+.warning{border-color:#f11;border-color:var(--warning-border,#f11);border-width:.2em;border-style:solid;background:#fbe9e9;background:var(--warning-bg,#fbe9e9);color:#000;color:var(--text,#000)}
+.warning-title:before{content:"⚠";font-size:1.3em;float:left;padding-right:.3em;margin-top:-.3em}
+li.task-list-item{list-style:none}
+input.task-list-item-checkbox{margin:0 .35em .25em -1.6em;vertical-align:middle}
+.issue a.respec-gh-label{padding:5px;margin:0 2px 0 2px;font-size:10px;text-transform:none;text-decoration:none;font-weight:700;border-radius:4px;position:relative;bottom:2px;border:none;display:inline-block}
+</style>
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+.dfn-panel .dfn-panel-lt{list-style:none;padding:0}
+.dfn-panel .dfn-panel-lt code{-webkit-user-select:all;user-select:all}
+.dfn-panel .dfn-panel-copy-btn{display:inline-flex;align-items:center;gap:.25em;padding:0;border:0;background:0 0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.dfn-panel .dfn-panel-copy-btn svg{display:block;box-sizing:content-box;height:.85em;width:auto;padding:0 .2em;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:.2em;fill:currentColor;opacity:0}
+.dfn-panel .dfn-panel-copy-btn:focus svg,.dfn-panel .dfn-panel-lt li:hover .dfn-panel-copy-btn svg{opacity:1}
+.dfn-panel .dfn-panel-copy-btn:hover svg{background:color-mix(in srgb,currentColor 15%,transparent)}
+.dfn-panel .dfn-panel-copy-btn:active svg{background:color-mix(in srgb,currentColor 30%,transparent);box-shadow:inset 0 1px 2px color-mix(in srgb,currentColor 50%,transparent)}
+.respec-visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+</style>
+  
+<title>RML-FNML</title>
+  
+  
+  
+<style type="text/css">
+
+    /* Adapted from R2RML */
+    aside.ex-input,
+    aside.ex-mapping,
+    aside.ex-output {
+      word-wrap: normal;
+      margin-top: 1.5em;
+      padding: 1em;
+      font-size: 80%;
+    }
+
+    aside.ex-input:before,
+    aside.ex-mapping:before,
+    aside.ex-output:before {
+      background: white;
+      display: block;
+      font-family: sans-serif;
+      font-size: 90%;
+      margin: -1.5em 0 0.5em 0;
+      padding: 0.4em 0.4em;
+      width: 18em;
+    }
+
+    /* Input data example */
+    aside.ex-input {
+      background: #cee;
+    }
+
+    aside.ex-input,
+    aside.ex-input:before {
+      border: 1px solid #acc;
+      overflow: auto;
+    }
+
+    aside.ex-input:before {
+      content: "Example input data";
+    }
+
+    /* RML mapping example */
+    aside.ex-mapping {
+      background: #eeb;
+    }
+
+    aside.ex-mapping,
+    aside.ex-mapping:before {
+      border: 1px solid #cc9;
+      overflow: auto;
+    }
+
+    aside.ex-mapping:before {
+      content: "Example RML mapping";
+    }
+
+    /* Output RDF example */
+    aside.ex-output {
+      background: #cfc;
+    }
+
+    aside.ex-output,
+    aside.ex-output:before {
+      border: 1px solid #aca;
+      overflow: auto;
+    }
+
+    aside.ex-output:before {
+      content: "Example output data";
+    }
+
+    table,
+    th,
+    td {
+      background: white;
+      border-collapse: collapse;
+      border: 1px solid;
+    }
+
+    th,
+    td {
+      padding: 5px;
+      text-align: left;
+    }
+
+    th {
+      font-weight: bold;
+    }
+  
+</style>
+  
+
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(:where(#toch2))+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.8;text-decoration:none}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§"}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h2,h3)+a.self-link::before{color:var(--heading-text)}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="RML-FNML is an extension of the RDF Mapping Language (RML) to specify data transformations when generating RDF datasets from heterogeneous data sources.">
+<style>
+.hljs,body:has(input[name=color-scheme][value=light]:checked) .hljs,head:not(:has(meta[name=color-scheme][content~=dark]))+body .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+}
+body:has(input[name=color-scheme][value=dark]:checked) .hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+var:hover{text-decoration:underline;cursor:pointer}
+var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0 2px var(--bg-color)}
+@media (prefers-color-scheme:dark){
+var.respec-hl{filter:saturate(.9) brightness(.9)}
+}
+var.respec-hl-c1{--bg-color:#f4d200}
+var.respec-hl-c2{--bg-color:#ff87a2}
+var.respec-hl-c3{--bg-color:#96e885}
+var.respec-hl-c4{--bg-color:#3eeed2}
+var.respec-hl-c5{--bg-color:#eacfb6}
+var.respec-hl-c6{--bg-color:#82ddff}
+var.respec-hl-c7{--bg-color:#ffbcf2}
+@media print{
+var.respec-hl{background:0 0;color:#000;box-shadow:unset}
+}
+</style>
+<style>
+var[data-type]{position:relative}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "preProcess": [
+    null
+  ],
+  "prevVersion": "https://kg-construct.github.io/rml-fnml/spec/docs/20260316/",
+  "authors": [
+    {
+      "name": "Ben De Meester",
+      "company": "Ghent University &ndash; imec &ndash; IDLab",
+      "url": "https://ben.de-meester.org/#me",
+      "orcid": "https://orcid.org/0000-0003-0248-0987",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    },
+    {
+      "name": "Jakub Duchateau",
+      "company": "University of Liège",
+      "url": "https://jduchateau.github.io",
+      "orcid": "https://orcid.org/0009-0009-5090-8192",
+      "companyURL": "https://uliege.be/"
+    },
+    {
+      "name": "Samaneh Jozashoori",
+      "company": "metaphacts",
+      "url": "https://scholar.google.com/citations?user=7gXRi3YAAAAJ",
+      "orcid": "https://orcid.org/0000-0003-1702-8707",
+      "companyURL": "https://metaphacts.com/"
+    },
+    {
+      "name": "Pano Maria",
+      "company": "ModelDesk",
+      "url": "https://modeldesk.io",
+      "orcid": "https://orcid.org/0009-0000-2598-1894",
+      "companyURL": "https://modeldesk.io"
+    },
+    {
+      "name": "David Chaves-Fraga",
+      "url": "https://davidchavesfraga.com",
+      "company": "CiTIUS &ndash; University of Santiago de Compostela",
+      "orcid": "https://orcid.org/0000-0003-3236-2789",
+      "companyURL": "https://citius.gal"
+    },
+    {
+      "name": "Anastasia Dimou",
+      "mailto": "anastasia.dimou@kuleuven.be",
+      "company": "KU Leuven",
+      "orcid": "https://orcid.org/0000-0003-2138-7972",
+      "companyURL": "https://dtai.cs.kuleuven.be/",
+      "url": "mailto:anastasia.dimou@kuleuven.be"
+    }
+  ],
+  "edDraftURI": "https://w3id.org/rml/fnml/spec/",
+  "editors": [
+    {
+      "name": "Ben De Meester",
+      "company": "Ghent University &ndash; imec &ndash; IDLab",
+      "url": "https://ben.de-meester.org/#me",
+      "orcid": "https://orcid.org/0000-0003-0248-0987",
+      "companyURL": "https://knows.idlab.ugent.be/"
+    }
+  ],
+  "formerEditors": [
+    {
+      "name": "Anastasia Dimou",
+      "mailto": "anastasia.dimou@kuleuven.be",
+      "company": "KU Leuven",
+      "orcid": "https://orcid.org/0000-0003-2138-7972",
+      "companyURL": "https://dtai.cs.kuleuven.be/",
+      "url": "mailto:anastasia.dimou@kuleuven.be"
+    }
+  ],
+  "github": "https://github.com/kg-construct/rml-fnml",
+  "latestVersion": null,
+  "license": "w3c-software-doc",
+  "localBiblio": {
+    "RML-Core": {
+      "title": "RML-Core",
+      "href": "https://w3id.org/rml/core/spec",
+      "status": "Draft Community Group Report",
+      "publisher": "W3C",
+      "date": "16 March 2026",
+      "id": "rml-core"
+    },
+    "FnO": {
+      "title": "Function Ontology (FnO)",
+      "href": "https://w3id.org/function/spec/",
+      "status": "Unofficial Draft",
+      "publisher": "IDLab - imec - Ghent University",
+      "date": "10 November 2021",
+      "id": "fno"
+    },
+    "RML-CC": {
+      "title": "RML-CC: Collections and Containers in RML",
+      "href": "https://w3id.org/rml/cc/spec",
+      "status": "Draft Community Group Report",
+      "publisher": "Knowledge Graph Construction W3C Community Group",
+      "date": "25 February 2025",
+      "id": "rml-cc"
+    }
+  },
+  "specStatus": "CG-DRAFT",
+  "copyrightStart": "2021",
+  "doJsonLd": true,
+  "group": "kg-construct",
+  "publishISODate": "2026-12-07T00:00:00.000Z",
+  "generatedSubtitle": "Draft Community Group Report 07 December 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/cg-draft">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
+
+<body class="h-entry darkmode"><div class="head">
+    
+    <h1 id="title" class="title">RML-FNML</h1> 
+    <p id="w3c-state">
+      <a href="https://www.w3.org/standards/types#reports">Draft Community Group Report</a>
+      <time class="dt-published" datetime="2026-12-07">07 December 2026</time>
+    </p>
+    <dl>
+      
+      <dt>Latest published version:</dt><dd>
+                none
+              </dd>
+      <dt>Latest editor's draft:</dt><dd><a href="https://w3id.org/rml/fnml/spec/">https://w3id.org/rml/fnml/spec/</a></dd>
+      
+      
+      <dt>Previous version:</dt><dd><a href="https://kg-construct.github.io/rml-fnml/spec/docs/20260316/">https://kg-construct.github.io/rml-fnml/spec/docs/20260316/</a></dd>
+      
+      <dt>
+                Editor:
+              </dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://ben.de-meester.org/#me">Ben De Meester</a><a class="p-name orcid" href="https://orcid.org/0000-0003-0248-0987"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">Ghent University – imec – IDLab</a>)
+  </dd>
+      <dt>
+                Former editor:
+              </dt><dd class="editor p-author h-card vcard">
+    <a class="ed_mailto u-email email p-name" href="mailto:anastasia.dimou@kuleuven.be">Anastasia Dimou</a><a class="p-name orcid" href="https://orcid.org/0000-0003-2138-7972"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://dtai.cs.kuleuven.be/">KU Leuven</a>)
+  </dd>
+      <dt>
+                Authors:
+              </dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://ben.de-meester.org/#me">Ben De Meester</a><a class="p-name orcid" href="https://orcid.org/0000-0003-0248-0987"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://knows.idlab.ugent.be/">Ghent University – imec – IDLab</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://jduchateau.github.io">Jakub Duchateau</a><a class="p-name orcid" href="https://orcid.org/0009-0009-5090-8192"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://uliege.be/">University of Liège</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://scholar.google.com/citations?user=7gXRi3YAAAAJ">Samaneh Jozashoori</a><a class="p-name orcid" href="https://orcid.org/0000-0003-1702-8707"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://metaphacts.com/">metaphacts</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://modeldesk.io">Pano Maria</a><a class="p-name orcid" href="https://orcid.org/0009-0000-2598-1894"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://modeldesk.io">ModelDesk</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://davidchavesfraga.com">David Chaves-Fraga</a><a class="p-name orcid" href="https://orcid.org/0000-0003-3236-2789"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://citius.gal">CiTIUS – University of Santiago de Compostela</a>)
+  </dd><dd class="editor p-author h-card vcard">
+    <a class="ed_mailto u-email email p-name" href="mailto:anastasia.dimou@kuleuven.be">Anastasia Dimou</a><a class="p-name orcid" href="https://orcid.org/0000-0003-2138-7972"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <style>
+
+      .st1 {
+        fill: #fff;
+      }
+    
+</style>
+    <path d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z" fill="#a6ce39"></path>
+    <path class="st1" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path>
+  </svg></a> (<a class="p-org org h-org" href="https://dtai.cs.kuleuven.be/">KU Leuven</a>)
+  </dd>
+      <dt>Feedback:</dt><dd>
+        <a href="https://github.com/kg-construct/rml-fnml/">GitHub kg-construct/rml-fnml</a>
+        (<a href="https://github.com/kg-construct/rml-fnml/pulls/">pull requests</a>,
+        <a href="https://github.com/kg-construct/rml-fnml/issues/new/choose">new issue</a>,
+        <a href="https://github.com/kg-construct/rml-fnml/issues/">open issues</a>)
+      </dd>
+      
+    </dl>
+    
+    <p class="copyright">
+            <a href="https://www.w3.org/policies/#copyright">Copyright</a>
+            ©
+            2021-2026
+            
+            the Contributors to the RML-FNML
+            Specification, published by the
+            <a href="https://www.w3.org/groups/cg/kg-construct">Knowledge Graph Construction Community Group</a> under the
+            <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a>. A human-readable
+                    <a href="https://www.w3.org/community/about/agreements/cla-deed/">summary</a>
+                    is available.
+                  
+          </p>
+    <hr title="Separator for header">
+  </div>
+  <div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-function-valued-expression-map" aria-label="Details for definition: Function-valued Expression Map">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-function-valued-expression-map" aria-label="Permalink for definition: Function-valued Expression Map. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-function-valued-expression-map-1" title="§ 3. Extension to Expression Maps">§ 3. Extension to Expression Maps</a> 
+    </li><li>
+      <a href="#ref-for-dfn-function-valued-expression-map-2" title="§ 3.1 Default Term Type">§ 3.1 Default Term Type</a> 
+    </li><li>
+      <a href="#ref-for-dfn-function-valued-expression-map-3" title="§ 4.1 Function-valued Expression Map">§ 4.1 Function-valued Expression Map</a> 
+    </li><li>
+      <a href="#ref-for-dfn-function-valued-expression-map-4" title="§ 4.1.1 Return Map (rml:ReturnMap)">§ 4.1.1 Return Map (rml:ReturnMap)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-function-valued-expression-map-5" title="§ 6.5 Joining Using Data Transformations">§ 6.5 Joining Using Data Transformations</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-return-map" aria-label="Details for definition: Return Map">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-return-map" aria-label="Permalink for definition: Return Map. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-rml-condition" aria-label="Details for definition: rml:condition">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-rml-condition" aria-label="Permalink for definition: rml:condition. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-function-execution" aria-label="Details for definition: Function Execution">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-function-execution" aria-label="Permalink for definition: Function Execution. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-function-map" aria-label="Details for definition: Function Map">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-function-map" aria-label="Permalink for definition: Function Map. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-function-map-1" title="§ 4.3 Function Execution (rml:FunctionExecution)">§ 4.3 Function Execution (rml:FunctionExecution)</a> <a href="#ref-for-dfn-function-map-2" title="Reference 2">(2)</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-input" aria-label="Details for definition: Input">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-input" aria-label="Permalink for definition: Input. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-input-1" title="§ 4.3 Function Execution (rml:FunctionExecution)">§ 4.3 Function Execution (rml:FunctionExecution)</a> <a href="#ref-for-dfn-input-2" title="Reference 2">(2)</a> 
+    </li>
+  </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-parameter-map" aria-label="Details for definition: Parameter Map">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-parameter-map" aria-label="Permalink for definition: Parameter Map. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+    <li>
+      <a href="#ref-for-dfn-parameter-map-1" title="§ 4.4 Inputs and Parameter Mapping (rml:Input)">§ 4.4 Inputs and Parameter Mapping (rml:Input)</a> 
+    </li>
+  </ul> 
+    </div><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    window.onload = (event) => {
+      mermaid.initialize({ startOnLoad: true });
+      setTimeout(() => {
+        mermaid.contentLoaded()
+      }, 1000)
+      setTimeout(() => {
+        mermaid.contentLoaded()
+      }, 10000)
+      setTimeout(() => {
+        mermaid.contentLoaded()
+      }, 20000)
+    }
+  </script>
+
+  <section id="abstract" class="introductory"><h2>Abstract</h2><p>RML-FNML is an extension of the RDF Mapping Language (RML) to specify data transformations when generating RDF datasets from heterogeneous data sources.</p>
+<p>Data transformations are specified through declarative function executions: implementation-independent function invocations that link declarative function descriptions defined using the <cite><a data-matched-text="[[[FnO]]]" href="https://w3id.org/function/spec/">Function Ontology (FnO)</a></cite> with data extracted from logical iterations.</p>
+<p>Additionally, RML-FNML provides mechanisms to conditionally evaluate expressions through conditions, and to share and reuse function executions across mapping rules.</p>
+<p>This document describes RML-FNML through definitions and examples.</p>
+<p>The version of this document is DRAFT.</p>
+</section>
+
+  <section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This specification was published by the
+      <a href="https://www.w3.org/groups/cg/kg-construct">Knowledge Graph Construction Community Group</a>. It is not a W3C Standard nor is it
+      on the W3C Standards Track.
+      
+              Please note that under the
+              <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a>
+              there is a limited opt-out and other conditions apply.
+            
+      Learn more about
+      <a href="https://www.w3.org/community/">W3C Community and Business Groups</a>.
+    </p><p>
+    <a href="https://github.com/kg-construct/rml-fnml/issues/">GitHub Issues</a> are preferred for
+            discussion of this specification.
+          
+    
+  </p></section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">1. </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conventions"><bdi class="secno">1.1 </bdi>Document conventions</a></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.2 </bdi>Conformance</a></li></ol></li><li class="tocline"><a class="tocxref" href="#problem"><bdi class="secno">2. </bdi>The Problem</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#motivating-example"><bdi class="secno">2.1 </bdi>Motivating Example</a></li></ol></li><li class="tocline"><a class="tocxref" href="#rml-core-extensions"><bdi class="secno">3. </bdi>Extension to Expression Maps</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#default-term-type"><bdi class="secno">3.1 </bdi>Default Term Type</a></li></ol></li><li class="tocline"><a class="tocxref" href="#fnml"><bdi class="secno">4. </bdi>RML-FNML Vocabulary Definition</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#function-valued-expression-map"><bdi class="secno">4.1 </bdi>Function-valued Expression Map</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#return-map-rml-returnmap"><bdi class="secno">4.1.1 </bdi>Return Map (<code>rml:ReturnMap</code>)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#conditions"><bdi class="secno">4.2 </bdi>Conditional Expressions (<code>rml:condition</code>)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#evaluation-semantics"><bdi class="secno">4.2.1 </bdi>Evaluation Semantics</a></li></ol></li><li class="tocline"><a class="tocxref" href="#function-execution"><bdi class="secno">4.3 </bdi>Function Execution (<code>rml:FunctionExecution</code>)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#execution-reuse-0"><bdi class="secno">4.3.1 </bdi>Execution Reuse</a></li><li class="tocline"><a class="tocxref" href="#dynamic-function-selection-rml-functionmap"><bdi class="secno">4.3.2 </bdi>Dynamic Function Selection (<code>rml:functionMap</code>)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#inputs"><bdi class="secno">4.4 </bdi>Inputs and Parameter Mapping (<code>rml:Input</code>)</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#dynamic-parameter-mapping-rml-parametermap"><bdi class="secno">4.4.1 </bdi>Dynamic Parameter Mapping (<code>rml:parameterMap</code>)</a></li><li class="tocline"><a class="tocxref" href="#input-value-mapping-rml-inputvaluemap"><bdi class="secno">4.4.2 </bdi>Input Value Mapping (<code>rml:inputValueMap</code>)</a></li></ol></li><li class="tocline"><a class="tocxref" href="#complete-mapping-example"><bdi class="secno">4.5 </bdi>Complete Mapping Example</a></li></ol></li><li class="tocline"><a class="tocxref" href="#functions"><bdi class="secno">5. </bdi>Functions &amp; Built-in Set</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#fno-declarations"><bdi class="secno">5.1 </bdi>Function Declarations in FnO</a></li><li class="tocline"><a class="tocxref" href="#builtin-functions"><bdi class="secno">5.2 </bdi>Built-in set of functions</a></li></ol></li><li class="tocline"><a class="tocxref" href="#advanced"><bdi class="secno">6. </bdi>Advanced Usage &amp; Patterns</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#execution-reuse"><bdi class="secno">6.1 </bdi>Function Execution Reuse</a></li><li class="tocline"><a class="tocxref" href="#nested-functions"><bdi class="secno">6.2 </bdi>Nested Functions</a></li><li class="tocline"><a class="tocxref" href="#multi-value-processing"><bdi class="secno">6.3 </bdi>Multi-value Processing</a></li><li class="tocline"><a class="tocxref" href="#multi-value-conditions"><bdi class="secno">6.4 </bdi>Multi-value Conditions</a></li><li class="tocline"><a class="tocxref" href="#joining-using-data-transformations"><bdi class="secno">6.5 </bdi>Joining Using Data Transformations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li><li class="tocline"><a class="tocxref" href="#informative-references"><bdi class="secno">A.2 </bdi>Informative references</a></li></ol></li></ol></nav>
+
+  <section id="overview" class="informative"><div class="header-wrapper"><h2 id="overview"><bdi class="secno">1. </bdi>Overview</h2><a class="self-link" href="#overview" aria-label="Permalink for Section 1."></a></div><p><em>This section is non-normative.</em></p><section id="document-conventions"><div class="header-wrapper"><h3 id="conventions"><bdi class="secno">1.1 </bdi>Document conventions</h3><a class="self-link" href="#conventions" aria-label="Permalink for Section 1.1"></a></div><p>We assume readers have basic familiarity with RDF and RML concepts as defined in <cite><a data-matched-text="[[[RML-Core]]]" href="https://w3id.org/rml/core/spec">RML-Core</a></cite>.</p>
+<p>In this document, examples assume the following namespace prefix bindings unless otherwise stated:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Prefix</th>
+<th align="left">Namespace</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rml:</code></td>
+<td align="left"><code>http://w3id.org/rml/</code></td>
+<td align="left">RML Core vocabulary</td>
+</tr>
+<tr>
+<td align="left"><code>fno:</code></td>
+<td align="left"><code>https://w3id.org/function/ontology#</code></td>
+<td align="left">Function Ontology vocabulary</td>
+</tr>
+<tr>
+<td align="left"><code>rml-fn:</code></td>
+<td align="left"><code>http://w3id.org/rml/fn/</code></td>
+<td align="left">Standard RML functions namespace</td>
+</tr>
+<tr>
+<td align="left"><code>grel:</code></td>
+<td align="left"><code>http://users.ugent.be/~bjdmeest/function/grel.ttl#</code></td>
+<td align="left">Example function vocabulary (GREL)</td>
+</tr>
+<tr>
+<td align="left"><code>xsd:</code></td>
+<td align="left"><code>http://www.w3.org/2001/XMLSchema#</code></td>
+<td align="left">XML Schema Datatypes</td>
+</tr>
+<tr>
+<td align="left"><code>rdfs:</code></td>
+<td align="left"><code>http://www.w3.org/2000/01/rdf-schema#</code></td>
+<td align="left">RDF Schema vocabulary</td>
+</tr>
+<tr>
+<td align="left"><code>dcterms:</code></td>
+<td align="left"><code>http://purl.org/dc/terms/</code></td>
+<td align="left">Dublin Core Metadata Terms</td>
+</tr>
+<tr>
+<td align="left"><code>ex:</code></td>
+<td align="left"><code>http://example.com/</code></td>
+<td align="left">Example domain resources</td>
+</tr>
+</tbody></table>
+<p>The examples throughout this specification are formatted using color-coded containers to distinguish between input data, mappings, and resulting RDF graphs:</p>
+<aside class="ex-input">
+This box contains example input data from a data source.
+</aside><aside class="ex-mapping">
+This box contains an example RML mapping document written in Turtle syntax [<cite><a class="bibref" data-link-type="biblio" href="#bib-turtle" title="RDF 1.1 Turtle">turtle</a></cite>].
+</aside><aside class="ex-output">
+This box contains the resulting RDF dataset generated by executing the mapping.
+</aside></section><section id="conformance"><div class="header-wrapper"><h3 id="x1-2-conformance"><bdi class="secno">1.2 </bdi>Conformance</h3><a class="self-link" href="#conformance" aria-label="Permalink for Section 1.2"></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
+        The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, and <em class="rfc2119">SHOULD</em> in this document
+        are to be interpreted as described in
+        <a href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
+        when, and only when, they appear in all
+        capitals, as shown here.
+      </p> </section></section>
+
+  <section id="the-problem"><div class="header-wrapper"><h2 id="problem"><bdi class="secno">2. </bdi>The Problem</h2><a class="self-link" href="#problem" aria-label="Permalink for Section 2."></a></div><p><em>This section is non-normative.</em></p>
+<p>Mapping languages allow us to define how knowledge graphs are generated from (semi-)structured data, but standard mappings assume that the original data values can be used as-is.
+Complex data transformations in mapping languages typically are either implemented as custom procedural functions within proprietary mapping engines, or are performed by external pre-processing pipelines prior to mapping.</p>
+<p>The former approach produces tightly-coupled, non-interoperable mappings that cannot be executed across different tools, whereas the latter introduces brittle, multi-stage pipelines that complicate data governance and maintenance.</p>
+<section id="motivating-example"><div class="header-wrapper"><h3 id="x2-1-motivating-example"><bdi class="secno">2.1 </bdi>Motivating Example</h3><a class="self-link" href="#motivating-example" aria-label="Permalink for Section 2.1"></a></div>
+<p>Consider an input data source containing person records where names are stored in lowercase, but the target ontology requires uppercase titles.</p>
+<aside class="ex-input"><pre><code class="json hljs" aria-busy="false"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"1"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"name"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"alice smith"</span>
+  <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"name"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"bob jones"</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+</aside><p>The following standard [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml-core" title="RML-Core">RML-Core</a></cite>] mapping generates triples from this data source, but cannot perform data transformations:</p>
+<aside class="example" id="example-rml"><div class="marker">
+    <a class="self-link" href="#example-rml">Example<bdi> 1</bdi></a><span class="example-title">: RML Mapping without data transformations</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Person_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#LogicalSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [
+        <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/person/{id}"</span>
+    ] ;
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:title</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span>
+        ]
+    ] .
+</code></pre>
+</aside>
+</aside><p>Without transformation support, executing this mapping produces knowledge graph values identical to the raw source data:</p>
+<aside class="ex-output"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;http://example.com/person/1&gt;</span> <span class="hljs-symbol">ex:title</span> <span class="hljs-string">"alice smith"</span> .
+<span class="hljs-literal">&lt;http://example.com/person/2&gt;</span> <span class="hljs-symbol">ex:title</span> <span class="hljs-string">"bob jones"</span> .
+</code></pre>
+</aside><p>However, the desired target knowledge graph requires transforming each name into uppercase before generating the RDF literal:</p>
+<aside class="ex-output"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;http://example.com/person/1&gt;</span> <span class="hljs-symbol">ex:title</span> <span class="hljs-string">"ALICE SMITH"</span> .
+<span class="hljs-literal">&lt;http://example.com/person/2&gt;</span> <span class="hljs-symbol">ex:title</span> <span class="hljs-string">"BOB JONES"</span> .
+</code></pre>
+</aside><p>RML-FNML addresses this gap by defining a standard, declarative mechanism to execute functions during the mapping evaluation process.</p>
+</section></section>
+
+  <section id="extension-to-expression-maps"><div class="header-wrapper"><h2 id="rml-core-extensions"><bdi class="secno">3. </bdi>Extension to Expression Maps</h2><a class="self-link" href="#rml-core-extensions" aria-label="Permalink for Section 3."></a></div><p>RML-FNML extends the <cite><a data-matched-text="[[[RML-Core]]]" href="https://w3id.org/rml/core/spec">RML-Core</a></cite> <a href="https://w3id.org/rml/core/spec#dfn-expression-map">Expression Map</a> definition by adding new properties.</p>
+<p>An <a href="https://w3id.org/rml/core/spec#dfn-expression-map">expression map</a> <em class="rfc2119">MUST</em> have one of the following properties:</p>
+<ul>
+<li>0 or 1 <code>rml:constant</code>, or</li>
+<li>0 or 1 <code>rml:reference</code>, or</li>
+<li>0 or 1 <code>rml:template</code>, or</li>
+<li>0 or 1 <code>rml:functionExecution</code>, or</li>
+<li>another property defined by a subclass of <code>rml:ExpressionMap</code>.</li>
+</ul>
+<p>An expression map that specifies <code>rml:functionExecution</code> is termed a <a data-link-type="dfn|abstract-op" href="#dfn-function-valued-expression-map" class="internalDFN" id="ref-for-dfn-function-valued-expression-map-1">Function-valued Expression Map</a>. A Function-valued Expression Map <em class="rfc2119">MUST</em> have zero or one <code>rml:returnMap</code> property (or <code>rml:return</code> shortcut property).</p>
+<p>Additionally, an <a href="https://w3id.org/rml/core/spec#dfn-expression-map">expression map</a> <em class="rfc2119">MUST</em> have zero or one <code>rml:condition</code> property.</p>
+<p>An <a href="https://w3id.org/rml/core/spec#dfn-rml-processor">RML processor</a> conforming to RML-FNML <em class="rfc2119">MUST</em> support the <code>rml:functionExecution</code> and <code>rml:condition</code> properties on an <a href="https://w3id.org/rml/core/spec#dfn-expression-map">expression map</a>.</p>
+<section id="default-term-type"><div class="header-wrapper"><h3 id="x3-1-default-term-type"><bdi class="secno">3.1 </bdi>Default Term Type</h3><a class="self-link" href="#default-term-type" aria-label="Permalink for Section 3.1"></a></div>
+<p>RML-FNML extends the <cite><a data-matched-text="[[[RML-Core]]]" href="https://w3id.org/rml/core/spec">RML-Core</a></cite> default term type rules. If a <a href="https://w3id.org/rml/core/spec#dfn-term-map">term map</a> does not specify an <code>rml:termType</code> property, its default <a href="https://w3id.org/rml/core/spec#dfn-term-type">term type</a> is:</p>
+<ul>
+<li><code>rml:Literal</code>, if it is an <a href="https://w3id.org/rml/core/spec#dfn-object-map">object map</a> and it is a <a data-link-type="dfn|abstract-op" href="#dfn-function-valued-expression-map" class="internalDFN" id="ref-for-dfn-function-valued-expression-map-2">Function-valued Expression Map</a>.</li>
+<li>As specified in <cite><a data-matched-text="[[[RML-Core]]]" href="https://w3id.org/rml/core/spec">RML-Core</a></cite>, otherwise (i.e. <code>rml:IRI</code> when used as subject map, predicate map, or graph map).</li>
+</ul>
+</section></section>
+
+  <section id="rml-fnml-vocabulary-definition"><div class="header-wrapper"><h2 id="fnml"><bdi class="secno">4. </bdi>RML-FNML Vocabulary Definition</h2><a class="self-link" href="#fnml" aria-label="Permalink for Section 4."></a></div><p>This section defines the classes, properties, and constraints of RML-FNML.</p>
+<figure id="figure-diagram">
+  <img src="resources/diagram.png" alt="FNML diagram">
+  <figcaption><a class="self-link" href="#figure-diagram">Figure <bdi class="figno">1</bdi></a> <span class="fig-title">Visual overview of how FNML introduced terms align with RML-Core and FnO</span></figcaption>
+</figure><div class="note" id="issue-container-generatedID"><div class="ednote-title marker" id="h-ednote"><span>Editor's note</span><span class="issue-label">: Diagram update</span></div><div class="">
+<p>
+This diagram needs to be updated to integrate <code>rml:condition</code> and Function-valued Expression Map. It also needs to reflect ongoing discussions regarding whether <code>rml:functionMap</code> and <code>rml:parameterMap</code> should be retained or removed.
+</p>
+</div></div><section id="function-valued-expression-map-0"><div class="header-wrapper"><h3 id="function-valued-expression-map"><bdi class="secno">4.1 </bdi>Function-valued Expression Map</h3><a class="self-link" href="#function-valued-expression-map" aria-label="Permalink for Section 4.1"></a></div><p>A <dfn id="dfn-function-valued-expression-map" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Function-valued Expression Map</dfn> is an <code>rml:ExpressionMap</code> that generates values by executing an [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] function and capturing one of its declared return values.</p>
+<p>A <a data-link-type="dfn|abstract-op" href="#dfn-function-valued-expression-map" class="internalDFN" id="ref-for-dfn-function-valued-expression-map-3">Function-valued Expression Map</a> <em class="rfc2119">MUST</em> have:</p>
+<ul>
+<li>exactly one <code>rml:functionExecution</code> property,</li>
+<li>zero or one <code>rml:returnMap</code> property (or <code>rml:return</code> shortcut property).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Property</th>
+<th align="left">Domain</th>
+<th align="left">Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rml:functionExecution</code></td>
+<td align="left"><code>rml:ExpressionMap</code></td>
+<td align="left"><code>rml:FunctionExecution</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:returnMap</code></td>
+<td align="left"><code>rml:ExpressionMap</code></td>
+<td align="left"><code>rml:ReturnMap</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:return</code></td>
+<td align="left"><code>rml:ExpressionMap</code></td>
+<td align="left"><code>fno:Output</code></td>
+</tr>
+</tbody></table>
+<section id="return-map-rml-returnmap"><div class="header-wrapper"><h4 id="x4-1-1-return-map-rml-returnmap"><bdi class="secno">4.1.1 </bdi>Return Map (<code>rml:ReturnMap</code>)</h4><a class="self-link" href="#return-map-rml-returnmap" aria-label="Permalink for Section 4.1.1"></a></div>
+<p>A <dfn id="dfn-return-map" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;Return Map&quot;, but nothing links to it. This is usually a spec bug!">Return Map</dfn> (<code>rml:ReturnMap</code>) is a <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> that <em class="rfc2119">MUST</em> generate an IRI specifying the <a href="https://w3id.org/function/spec/#dfn-output">output</a> of the referenced <a href="https://w3id.org/function/spec/#dfn-function-declaration">function</a>.
+The property <code>rml:return</code> is the <a href="https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties">constant shortcut property</a> of <code>rml:returnMap</code>.</p>
+<div class="note" role="note" id="issue-container-generatedID-0"><div class="note-title marker" id="h-note"><span>Note</span><span class="issue-label">: Return Map Reference Target</span></div><p class="">
+A Return Map (or its <code>rml:return</code> shortcut) refers to the <code>fno:Output</code> instance (such as <code>grel:stringOut</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:stringOutput</code>).
+</p></div><p>If <code>rml:returnMap</code> and <code>rml:return</code> are omitted, the first return value declared in the <code>fno:returns</code> list of the referenced <a href="https://w3id.org/function/spec/#dfn-function-declaration">function</a> is used by default.</p>
+<div class="note" role="note" id="issue-container-generatedID-1"><div class="note-title marker" id="h-note-0"><span>Note</span></div><p class="">
+It is currently assumed that a <a data-link-type="dfn|abstract-op" href="#dfn-function-valued-expression-map" class="internalDFN" id="ref-for-dfn-function-valued-expression-map-4">Function-valued Expression Map</a> always returns a single RDF term <cite><a data-matched-text="[[[rdf11-concepts]]]" href="https://www.w3.org/TR/rdf11-concepts/">RDF 1.1 Concepts and Abstract Syntax</a></cite>. Handling collections or containers of RDF terms is out of scope of this specification, but is specified in <cite><a data-matched-text="[[[RML-CC]]]" href="https://w3id.org/rml/cc/spec">RML-CC: Collections and Containers in RML</a></cite>.
+</p></div></section></section><section id="conditional-expressions-rml-condition"><div class="header-wrapper"><h3 id="conditions"><bdi class="secno">4.2 </bdi>Conditional Expressions (<code>rml:condition</code>)</h3><a class="self-link" href="#conditions" aria-label="Permalink for Section 4.2"></a></div><p>An <code>rml:ExpressionMap</code> <em class="rfc2119">MAY</em> specify an <dfn id="dfn-rml-condition" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;rml:condition&quot;, but nothing links to it. This is usually a spec bug!">rml:condition</dfn> property to conditionally govern whether RDF terms are generated during mapping evaluation.</p>
+<div class="note" id="issue-container-generatedID-2"><div class="ednote-title marker" id="h-ednote-0"><span>Editor's note</span><span class="issue-label">: Alternative: Conditioned Expression Map</span></div><div class="">
+<p>
+As an alternative to adding <code>rml:condition</code> directly to <code>rml:ExpressionMap</code>, an explicit subclass of expression map (e.g., <code>rml:ConditionedExpressionMap</code>) could be defined to represent expression maps that specify conditional evaluation.
+</p>
+</div></div><table>
+<thead>
+<tr>
+<th align="left">Property</th>
+<th align="left">Domain</th>
+<th align="left">Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rml:condition</code></td>
+<td align="left"><code>rml:ExpressionMap</code></td>
+<td align="left"><code>rml:ExpressionMap</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>The value of <code>rml:condition</code> <em class="rfc2119">MUST</em> be an <code>rml:ExpressionMap</code>.</li>
+<li>The evaluated condition <em class="rfc2119">MUST</em> return an <code>xsd:boolean</code> value.</li>
+</ul>
+<section id="evaluation-semantics"><div class="header-wrapper"><h4 id="x4-2-1-evaluation-semantics"><bdi class="secno">4.2.1 </bdi>Evaluation Semantics</h4><a class="self-link" href="#evaluation-semantics" aria-label="Permalink for Section 4.2.1"></a></div>
+<p>During the evaluation of an expression map for a logical iteration:</p>
+<ol>
+<li>The condition expression map is evaluated first.</li>
+<li>If the condition evaluates to <code>true</code> (<code>"true"^^xsd:boolean</code>), the expression map proceeds with its normal evaluation and term generation.</li>
+<li>If the condition evaluates to <code>false</code> (<code>"false"^^xsd:boolean</code>), evaluates to <code>null</code>, or produces an error, the expression map generates no value for that iteration, and term generation is omitted.</li>
+</ol>
+<p>The <code>rml:condition</code> property is functionally equivalent to wrapping the expression map in a ternary conditional function execution (<code>rml-fn:IF</code>).</p>
+<p>An expression map specifying <code>rml:condition</code>:</p>
+<pre><code class="turtle hljs" aria-busy="false">[
+    <span class="hljs-symbol">rml:condition</span> [
+        <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#ConditionExecution&gt;</span> ;
+        <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">rml-fn:boolOut</span>
+    ] ;
+    <span class="hljs-symbol">rml:constant</span> <span class="hljs-string">"[Default Title]"</span>
+]
+</code></pre>
+<p>is equivalent to:</p>
+<pre><code class="turtle hljs" aria-busy="false">[
+    <span class="hljs-symbol">rml:functionExecution</span> [
+        <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">rml-fn:IF</span> ;
+        <span class="hljs-symbol">rml:input</span> [
+            <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">rml-fn:boolParam</span> ;
+            <span class="hljs-symbol">rml:inputValueMap</span> [
+                <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#ConditionExecution&gt;</span> ;
+                <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">rml-fn:boolOut</span>
+            ]
+        ] , [
+            <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">rml-fn:expressionParam</span> ;
+            <span class="hljs-symbol">rml:inputValue</span> <span class="hljs-string">"[Default Title]"</span>
+        ]
+    ]
+]
+</code></pre>
+</section></section><section id="function-execution-rml-functionexecution"><div class="header-wrapper"><h3 id="function-execution"><bdi class="secno">4.3 </bdi>Function Execution (<code>rml:FunctionExecution</code>)</h3><a class="self-link" href="#function-execution" aria-label="Permalink for Section 4.3"></a></div><p>A <dfn id="dfn-function-execution" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;Function Execution&quot;, but nothing links to it. This is usually a spec bug!">Function Execution</dfn> (<code>rml:FunctionExecution</code>) is a construct that represents an invocation of an [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] <a href="https://w3id.org/function/spec/#dfn-function-declaration">function</a>.
+It binds concrete values to the function's <a href="https://w3id.org/function/spec/#dfn-parameter">parameters</a> via <a data-link-type="dfn|abstract-op" href="#dfn-input" class="internalDFN" id="ref-for-dfn-input-1">Input</a>s, and specifies the target function to execute via a <a data-link-type="dfn|abstract-op" href="#dfn-function-map" class="internalDFN" id="ref-for-dfn-function-map-1">Function Map</a>.</p>
+<ul>
+<li>An <code>rml:FunctionExecution</code> <em class="rfc2119">MUST</em> have exactly one <a data-link-type="dfn|abstract-op" href="#dfn-function-map" class="internalDFN" id="ref-for-dfn-function-map-2">Function Map</a> specified via the <code>rml:functionMap</code> property, or via the <code>rml:function</code> shortcut property.</li>
+<li>An <code>rml:FunctionExecution</code> <em class="rfc2119">MAY</em> have zero or more <a data-link-type="dfn|abstract-op" href="#dfn-input" class="internalDFN" id="ref-for-dfn-input-2">Input</a> properties specified via the <code>rml:input</code> property.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Property</th>
+<th align="left">Domain</th>
+<th align="left">Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rml:functionMap</code></td>
+<td align="left"><code>rml:FunctionExecution</code></td>
+<td align="left"><code>rml:FunctionMap</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:function</code></td>
+<td align="left"><code>rml:FunctionExecution</code></td>
+<td align="left"><code>fno:Function</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:input</code></td>
+<td align="left"><code>rml:FunctionExecution</code></td>
+<td align="left"><code>rml:Input</code></td>
+</tr>
+</tbody></table>
+<p>A <dfn id="dfn-function-map" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Function Map</dfn> (<code>rml:FunctionMap</code>) is a <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> that <em class="rfc2119">MUST</em> generate an IRI. That IRI specifies the referenced [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] <a href="https://w3id.org/function/spec/#dfn-function-declaration">function</a>.
+The property <code>rml:function</code> is the <a href="https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties">constant shortcut property</a> of <code>rml:functionMap</code>.</p>
+<section id="execution-reuse-0"><div class="header-wrapper"><h4 id="x4-3-1-execution-reuse"><bdi class="secno">4.3.1 </bdi>Execution Reuse</h4><a class="self-link" href="#execution-reuse-0" aria-label="Permalink for Section 4.3.1"></a></div>
+<p>An <code>rml:FunctionExecution</code> can be identified by an IRI or a blank node:</p>
+<ul>
+<li><strong>Named Execution (IRI)</strong>: When an <code>rml:FunctionExecution</code> is identified by an IRI, it represents a shared function execution. Multiple expression maps (or multiple triples maps) can reference the same execution IRI, allowing the results of an execution to be reused across different locations for a given logical iteration.</li>
+<li><strong>Anonymous Execution (Blank Node)</strong>: When identified by a blank node, the execution is specific to its enclosing expression map and is not shared across other expression maps.</li>
+</ul>
+<p>See <a href="#execution-reuse">Function Execution Reuse</a> for an example illustrating how a shared execution is used across multiple expression maps.</p>
+<div class="note" id="issue-container-generatedID-3"><div class="ednote-title marker" id="h-ednote-1"><span>Editor's note</span></div><div class="">
+<p>
+<strong>TODO:</strong> Clarify processor execution reuse semantics (e.g., whether conforming processors <em class="rfc2119">MUST</em> evaluate an execution once per iteration or whether it serves as an optimization hint).
+</p>
+</div></div></section><section id="dynamic-function-selection-rml-functionmap"><div class="header-wrapper"><h4 id="x4-3-2-dynamic-function-selection-rml-functionmap"><bdi class="secno">4.3.2 </bdi>Dynamic Function Selection (<code>rml:functionMap</code>)</h4><a class="self-link" href="#dynamic-function-selection-rml-functionmap" aria-label="Permalink for Section 4.3.2"></a></div>
+<p>When the target function is constant, the shortcut property <code>rml:function</code> is used. Alternatively, an explicit <code>rml:functionMap</code> allows the target function IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., dynamically selecting a parsing, hashing, or conversion function based on a data field).</p>
+<div class="note" id="issue-container-generatedID-4"><div class="ednote-title marker" id="h-ednote-2"><span>Editor's note</span><span class="issue-label">: Issue #84: Dynamic Function Selection</span></div><div class="">
+<p>
+We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a> to share concrete use cases for dynamic function selection and help determine requirement levels (such as <em class="rfc2119">SHOULD</em>, <em class="rfc2119">MUST</em>, or optional provision).
+</p>
+</div></div></section></section><section id="inputs-and-parameter-mapping-rml-input"><div class="header-wrapper"><h3 id="inputs"><bdi class="secno">4.4 </bdi>Inputs and Parameter Mapping (<code>rml:Input</code>)</h3><a class="self-link" href="#inputs" aria-label="Permalink for Section 4.4"></a></div><p>An <dfn id="dfn-input" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Input</dfn> (<code>rml:Input</code>) is a construct that provides a pairwise connection between a [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] <a href="https://w3id.org/function/spec/#dfn-parameter">parameter</a> and an input value generated from the logical iteration.</p>
+<ul>
+<li>An <code>rml:Input</code> <em class="rfc2119">MUST</em> have exactly one <a data-link-type="dfn|abstract-op" href="#dfn-parameter-map" class="internalDFN" id="ref-for-dfn-parameter-map-1">Parameter Map</a> specified via the <code>rml:parameterMap</code> property, or via the <code>rml:parameter</code> shortcut property.</li>
+<li>An <code>rml:Input</code> <em class="rfc2119">MUST</em> have exactly one input value map specified via the <code>rml:inputValueMap</code> property, or via the <code>rml:inputValue</code> shortcut property.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="left">Property</th>
+<th align="left">Domain</th>
+<th align="left">Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>rml:parameterMap</code></td>
+<td align="left"><code>rml:Input</code></td>
+<td align="left"><code>rml:ParameterMap</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:parameter</code></td>
+<td align="left"><code>rml:Input</code></td>
+<td align="left"><code>fno:Parameter</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:inputValueMap</code></td>
+<td align="left"><code>rml:Input</code></td>
+<td align="left"><code>rml:TermMap</code></td>
+</tr>
+<tr>
+<td align="left"><code>rml:inputValue</code></td>
+<td align="left"><code>rml:Input</code></td>
+<td align="left"><code>rdfs:Resource</code></td>
+</tr>
+</tbody></table>
+<p>A <dfn id="dfn-parameter-map" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Parameter Map</dfn> (<code>rml:ParameterMap</code>) is a <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> that <em class="rfc2119">MUST</em> generate an IRI. That IRI specifies the referenced [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] <a href="https://w3id.org/function/spec/#dfn-parameter">parameter</a>.
+The property <code>rml:parameter</code> is the <a href="https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties">constant shortcut property</a> of <code>rml:parameterMap</code>.</p>
+<div class="note" role="note" id="issue-container-generatedID-5"><div class="note-title marker" id="h-note-1"><span>Note</span><span class="issue-label">: Parameter Map Reference Target</span></div><p class="">
+A Parameter Map (or its <code>rml:parameter</code> shortcut) refers to the <code>fno:Parameter</code> instance (such as <code>grel:valueParam</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:valueParameter</code>).
+</p></div><section id="dynamic-parameter-mapping-rml-parametermap"><div class="header-wrapper"><h4 id="x4-4-1-dynamic-parameter-mapping-rml-parametermap"><bdi class="secno">4.4.1 </bdi>Dynamic Parameter Mapping (<code>rml:parameterMap</code>)</h4><a class="self-link" href="#dynamic-parameter-mapping-rml-parametermap" aria-label="Permalink for Section 4.4.1"></a></div>
+<p>When the target parameter is constant, the shortcut property <code>rml:parameter</code> is used. Alternatively, an explicit <code>rml:ParameterMap</code> allows the target parameter IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., when binding parameters dynamically for key-value structures or dynamic attributes).</p>
+<div class="note" id="issue-container-generatedID-6"><div class="ednote-title marker" id="h-ednote-3"><span>Editor's note</span><span class="issue-label">: Issue #84: Dynamic Parameter Mapping</span></div><div class="">
+<p>
+We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a> to share concrete use cases for dynamic parameter mapping and help determine requirement levels.
+</p>
+</div></div></section><section id="input-value-mapping-rml-inputvaluemap"><div class="header-wrapper"><h4 id="x4-4-2-input-value-mapping-rml-inputvaluemap"><bdi class="secno">4.4.2 </bdi>Input Value Mapping (<code>rml:inputValueMap</code>)</h4><a class="self-link" href="#input-value-mapping-rml-inputvaluemap" aria-label="Permalink for Section 4.4.2"></a></div>
+<p>The property <code>rml:inputValueMap</code> links an <code>rml:Input</code> to a <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> that generates the value to be bound to the referenced <a href="https://w3id.org/function/spec/#dfn-parameter">parameter</a>.
+This <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> refers to values from the iteration of the enclosing triples map's logical source, handled just like any regular <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Map</a> (e.g. using <code>rml:reference</code>, <code>rml:template</code>, or nested <code>rml:functionExecution</code>).
+The property <code>rml:inputValue</code> is the <a href="https://w3id.org/rml/core/spec#dfn-constant-shortcut-properties">constant shortcut property</a> of <code>rml:inputValueMap</code>.</p>
+</section></section><section id="complete-mapping-example"><div class="header-wrapper"><h3 id="x4-5-complete-mapping-example"><bdi class="secno">4.5 </bdi>Complete Mapping Example</h3><a class="self-link" href="#complete-mapping-example" aria-label="Permalink for Section 4.5"></a></div>
+<p>The following example shows an object map that executes <code>grel:toUppercase</code> on the <code>name</code> reference, capturing the <code>grel:stringOut</code> return, and using <code>rml:condition</code> to only generate terms when <code>name</code> is not null:</p>
+<aside class="example" id="example-complete-mapping"><div class="marker">
+    <a class="self-link" href="#example-complete-mapping">Example<bdi> 2</bdi></a><span class="example-title">: Function-valued Expression Map with Condition</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Person_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#LogicalSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [
+        <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/person/{id}"</span>
+    ] ;
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:title</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-comment"># Function-valued Expression Map</span>
+            <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#UppercaseExecution&gt;</span> ;
+            <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">grel:stringOut</span> ;
+            <span class="hljs-comment"># Condition shortcut: only generate when name is not null</span>
+            <span class="hljs-symbol">rml:condition</span> [
+                <span class="hljs-symbol">rml:functionExecution</span> [
+                    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">rml-fn:isNotNull</span> ;
+                    <span class="hljs-symbol">rml:input</span> [
+                        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">rml-fn:param</span> ;
+                        <span class="hljs-symbol">rml:inputValueMap</span> [ <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span> ]
+                    ]
+                ] ;
+                <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">rml-fn:boolOut</span>
+            ]
+        ]
+    ] .
+
+<span class="hljs-literal">&lt;#UppercaseExecution&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:FunctionExecution</span> ;
+    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">grel:toUppercase</span> ;
+    <span class="hljs-symbol">rml:input</span> [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:valueParam</span> ;
+        <span class="hljs-symbol">rml:inputValueMap</span> [ <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span> ]
+    ] .
+</code></pre>
+</aside>
+</aside></section></section>
+
+  <section id="functions-built-in-set"><div class="header-wrapper"><h2 id="functions"><bdi class="secno">5. </bdi>Functions &amp; Built-in Set</h2><a class="self-link" href="#functions" aria-label="Permalink for Section 5."></a></div><p>This section describes how functions are declared in <cite><a data-matched-text="[[[FnO]]]" href="https://w3id.org/function/spec/">Function Ontology (FnO)</a></cite> and outlines the candidate built-in functions.</p>
+<section id="function-declarations-in-fno"><div class="header-wrapper"><h3 id="fno-declarations"><bdi class="secno">5.1 </bdi>Function Declarations in FnO</h3><a class="self-link" href="#fno-declarations" aria-label="Permalink for Section 5.1"></a></div><p>Functions in RML-FNML are declared independently of any programming language or execution runtime using the Function Ontology <cite><a data-matched-text="[[[FnO]]]" href="https://w3id.org/function/spec/">Function Ontology (FnO)</a></cite>.</p>
+<p>A complete [<cite><a class="bibref" data-link-type="biblio" href="#bib-fno" title="Function Ontology (FnO)">FnO</a></cite>] declaration defines the function identifier, its metadata, its expected input parameters, and its declared outputs:</p>
+<aside class="example" id="example-fno-declaration"><div class="marker">
+    <a class="self-link" href="#example-fno-declaration">Example<bdi> 3</bdi></a><span class="example-title">: FnO Function Declaration for toUppercase</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-comment"># Function Declaration</span>
+<span class="hljs-symbol">grel:toUpperCase</span>
+    <span class="hljs-built_in">a</span>                   <span class="hljs-symbol">fno:Function</span> ;
+    <span class="hljs-symbol">fno:name</span>            <span class="hljs-string">"to Uppercase"</span> ;
+    <span class="hljs-symbol">rdfs:label</span>          <span class="hljs-string">"to Uppercase"</span> ;
+    <span class="hljs-symbol">dcterms:description</span> <span class="hljs-string">"Returns the input string with all letters converted to upper case."</span> ;
+    <span class="hljs-symbol">fno:expects</span>         ( <span class="hljs-symbol">grel:valueParam</span> ) ;
+    <span class="hljs-symbol">fno:returns</span>         ( <span class="hljs-symbol">grel:stringOut</span> ) .
+
+<span class="hljs-comment"># Parameter Declaration</span>
+<span class="hljs-symbol">grel:valueParam</span>
+    <span class="hljs-built_in">a</span>             <span class="hljs-symbol">fno:Parameter</span> ;
+    <span class="hljs-symbol">fno:name</span>      <span class="hljs-string">"input value"</span> ;
+    <span class="hljs-symbol">rdfs:label</span>    <span class="hljs-string">"input value"</span> ;
+    <span class="hljs-symbol">fno:type</span>      <span class="hljs-symbol">xsd:string</span> ;
+    <span class="hljs-symbol">fno:required</span>  <span class="hljs-string">"true"</span><span class="hljs-type">^^xsd:boolean</span> .
+
+<span class="hljs-comment"># Output Declaration</span>
+<span class="hljs-symbol">grel:stringOut</span>
+    <span class="hljs-built_in">a</span>             <span class="hljs-symbol">fno:Output</span> ;
+    <span class="hljs-symbol">fno:name</span>      <span class="hljs-string">"output string"</span> ;
+    <span class="hljs-symbol">rdfs:label</span>    <span class="hljs-string">"output string"</span> ;
+    <span class="hljs-symbol">fno:type</span>      <span class="hljs-symbol">xsd:string</span> .
+</code></pre>
+</aside>
+</aside><ul>
+<li><code>fno:Function</code>: Declares the function entity. Its <code>fno:expects</code> property points to an RDF list of <code>fno:Parameter</code> entities; its <code>fno:returns</code> property points to an RDF list of <code>fno:Output</code> entities.</li>
+<li><code>fno:Parameter</code>: Declares an input parameter entity. Conforming Parameter Maps reference this IRI.</li>
+<li><code>fno:Output</code>: Declares a returned output entity. Conforming Return Maps reference this IRI.</li>
+</ul>
+</section><section id="built-in-set-of-functions"><div class="header-wrapper"><h3 id="builtin-functions"><bdi class="secno">5.2 </bdi>Built-in set of functions</h3><a class="self-link" href="#builtin-functions" aria-label="Permalink for Section 5.2"></a></div><p>To support conditional expressions (<code>rml:condition</code>), conforming RML processors <em class="rfc2119">MUST</em> support the following functions:</p>
+<div class="note" id="issue-container-generatedID-7"><div class="ednote-title marker" id="h-ednote-4"><span>Editor's note</span><span class="issue-label">: Functions for condition</span></div><div class="">
+<p>
+We previously mentioned that these functions were mandatory for conditions:
+</p>
+<ul>
+  <li><code>fns:isNull</code></li>
+  <li><code>fns:isNotNull</code></li>
+  <li><code>fns:equals</code></li>
+  <li><code>fns:notEquals</code></li>
+  <li><code>fns:IF</code></li>
+</ul><table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Namespace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fns:</code></td>
+<td><code>http://example.com/fns#</code></td>
+</tr>
+</tbody></table>
+</div></div></section></section>
+  <div>
+<section><div class="header-wrapper"><h2 id="fn-isnull"><code>rml-fn:isNull</code></h2><a class="self-link" href="#fn-isnull" aria-label="Permalink for this Section"></a></div><p>Returns true if the input is null or empty; otherwise false.</p>
+<p>Parameters: <code>rml-fn:param</code> (<code>xsd:anyAtomicType</code>)<br>Return: <code>rml-fn:boolOut</code> (<code>xsd:boolean</code>)</p>
+</section><section><div class="header-wrapper"><h2 id="fn-isnotnull"><code>rml-fn:isNotNull</code></h2><a class="self-link" href="#fn-isnotnull" aria-label="Permalink for this Section"></a></div><p>Returns true if the input is not null and not empty; otherwise false.</p>
+<p>Parameters: <code>rml-fn:param</code> (<code>xsd:anyAtomicType</code>)<br>Return: <code>rml-fn:boolOut</code> (<code>xsd:boolean</code>)</p>
+</section><section><div class="header-wrapper"><h2 id="fn-equals"><code>rml-fn:equals</code></h2><a class="self-link" href="#fn-equals" aria-label="Permalink for this Section"></a></div><p>Returns true if the two inputs are equal according to SPARQL operator semantics; otherwise false.</p>
+<p>Parameters: </p>
+<ul>
+<li><code>rml-fn:param</code> (<code>xsd:anyAtomicType</code>)</li>
+<li><code>rml-fn:compared</code> (<code>xsd:anyAtomicType</code>)</li>
+</ul>
+<p>Return: <code>rml-fn:boolOut</code> (<code>xsd:boolean</code>)</p>
+</section><section><div class="header-wrapper"><h2 id="fn-notequals"><code>rml-fn:notEquals</code></h2><a class="self-link" href="#fn-notequals" aria-label="Permalink for this Section"></a></div><p>Returns true if the two inputs are not equal; otherwise false.</p>
+<p>Parameters: </p>
+<ul>
+<li><code>rml-fn:param</code> (<code>xsd:anyAtomicType</code>)</li>
+<li><code>rml-fn:compared</code> (<code>xsd:anyAtomicType</code>)</li>
+</ul>
+<p>Return: <code>rml-fn:boolOut</code> (<code>xsd:boolean</code>)</p>
+</section><section><div class="header-wrapper"><h2 id="fn-if"><code>rml-fn:IF</code></h2><a class="self-link" href="#fn-if" aria-label="Permalink for this Section"></a></div><p>Returns <code>thenValue</code> if <code>boolParam</code> evaluates to true; otherwise returns <code>elseValue</code>.</p>
+<p>Parameters: </p>
+<ul>
+<li><code>rml-fn:boolParam</code> (<code>xsd:boolean</code>)</li>
+<li><code>rml-fn:thenValue</code></li>
+<li><code>rml-fn:elseValue</code></li>
+</ul>
+<p>Return: <code>rml-fn:resultOut</code></p>
+</section></div>
+
+
+  <section id="advanced-usage-patterns"><div class="header-wrapper"><h2 id="advanced"><bdi class="secno">6. </bdi>Advanced Usage &amp; Patterns</h2><a class="self-link" href="#advanced" aria-label="Permalink for Section 6."></a></div><p>This section illustrates advanced usage patterns combining function executions with execution reuse, nested expressions, multi-valued iterations, and join conditions.</p>
+<section id="function-execution-reuse"><div class="header-wrapper"><h3 id="execution-reuse"><bdi class="secno">6.1 </bdi>Function Execution Reuse</h3><a class="self-link" href="#execution-reuse" aria-label="Permalink for Section 6.1"></a></div><p>When a function produces multiple outputs, or when an expensive transformation must be shared across different mapping rules, identifying the <code>rml:FunctionExecution</code> with an IRI enables execution reuse across different locations in an RML mapping.</p>
+<div class="note" id="issue-container-generatedID-8"><div class="ednote-title marker" id="h-ednote-5"><span>Editor's note</span></div><div class="">
+<p>
+<strong>TODO:</strong> Clarify processor execution reuse semantics (e.g., whether conforming processors <em class="rfc2119">MUST</em> evaluate an execution once per iteration or whether it serves as an optimization hint).
+</p>
+</div></div><p>The following example uses a shared execution <code>&lt;#AddressExecution&gt;</code> that parses a combined address field into separate street and city components, using the results across two distinct predicate-object maps:</p>
+<aside class="example" id="example-execution-reuse"><div class="marker">
+    <a class="self-link" href="#example-execution-reuse">Example<bdi> 4</bdi></a><span class="example-title">: Reusing a Function Execution across multiple outputs</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Person_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#LogicalSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [
+        <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/person/{id}"</span>
+    ] ;
+    <span class="hljs-comment"># First output: street</span>
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:street</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#AddressExecution&gt;</span> ;
+            <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">ex:streetOut</span>
+        ]
+    ] ;
+    <span class="hljs-comment"># Second output: city</span>
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:city</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#AddressExecution&gt;</span> ;
+            <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">ex:cityOut</span>
+        ]
+    ] .
+
+<span class="hljs-comment"># Shared execution identified by an IRI</span>
+<span class="hljs-literal">&lt;#AddressExecution&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:FunctionExecution</span> ;
+    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">ex:parseAddress</span> ;
+    <span class="hljs-symbol">rml:input</span> [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">ex:addressParam</span> ;
+        <span class="hljs-symbol">rml:inputValueMap</span> [
+            <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"fullAddress"</span>
+        ]
+    ] .
+</code></pre>
+</aside>
+</aside><p>Because <code>&lt;#AddressExecution&gt;</code> is named with an IRI, the <code>ex:parseAddress</code> function is executed only once per record iteration. Both <code>ex:streetOut</code> and <code>ex:cityOut</code> are retrieved from that single invocation, preventing redundant parsing and ensuring consistency.</p>
+</section><section id="nested-functions"><div class="header-wrapper"><h3 id="x6-2-nested-functions"><bdi class="secno">6.2 </bdi>Nested Functions</h3><a class="self-link" href="#nested-functions" aria-label="Permalink for Section 6.2"></a></div>
+<p>As parameter input values are represented using <a href="https://w3id.org/rml/core/spec#dfn-term-map">Term Maps</a>, functions can be arbitrarily nested: the output of one function execution serves as the input parameter to another function execution.</p>
+<aside class="example" id="example-nested-function"><div class="marker">
+    <a class="self-link" href="#example-nested-function">Example<bdi> 5</bdi></a><span class="example-title">: Nested Function Executions</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Person_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#LogicalSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> <span class="hljs-literal">&lt;#SubjectMap&gt;</span> ;
+    <span class="hljs-symbol">rml:predicateObjectMap</span> <span class="hljs-literal">&lt;#NameMapping&gt;</span> .
+
+<span class="hljs-literal">&lt;#NameMapping&gt;</span>
+    <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:title</span> ;
+    <span class="hljs-symbol">rml:objectMap</span> [
+        <span class="hljs-comment"># Outer function: toUppercase</span>
+        <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#UppercaseExecution&gt;</span> ;
+        <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">grel:stringOut</span>
+    ] .
+
+<span class="hljs-literal">&lt;#UppercaseExecution&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:FunctionExecution</span> ;
+    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">grel:toUppercase</span> ;
+    <span class="hljs-symbol">rml:input</span> [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:valueParam</span> ;
+        <span class="hljs-comment"># Inner function: replace spaces with dashes</span>
+        <span class="hljs-symbol">rml:inputValueMap</span> [
+            <span class="hljs-symbol">rml:functionExecution</span> <span class="hljs-literal">&lt;#ReplaceExecution&gt;</span> ;
+            <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">grel:stringOut</span>
+        ]
+    ] .
+
+<span class="hljs-literal">&lt;#ReplaceExecution&gt;</span> <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:FunctionExecution</span> ;
+    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">grel:string_replace</span> ;
+    <span class="hljs-symbol">rml:input</span> [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:valueParam</span> ;
+        <span class="hljs-symbol">rml:inputValueMap</span> [ <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"name"</span> ]
+    ] , [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:param_find</span> ;
+        <span class="hljs-symbol">rml:inputValue</span> <span class="hljs-string">" "</span>
+    ] , [
+        <span class="hljs-built_in">a</span> <span class="hljs-symbol">rml:Input</span> ;
+        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:param_replace</span> ;
+        <span class="hljs-symbol">rml:inputValue</span> <span class="hljs-string">"-"</span>
+    ] .
+</code></pre>
+</aside>
+</aside></section><section id="multi-value-processing"><div class="header-wrapper"><h3 id="x6-3-multi-value-processing"><bdi class="secno">6.3 </bdi>Multi-value Processing</h3><a class="self-link" href="#multi-value-processing" aria-label="Permalink for Section 6.3"></a></div>
+<p>Aligned with the other RML specifications, when an input expression yields multiple values for a single logical iteration, the function execution is evaluated for each value in sequence:</p>
+<p>If an input expression yields <code>"a"</code>, <code>"b"</code>, and <code>"c"</code>, the function execution is evaluated against each individual item in that order, producing corresponding outputs for each item.</p>
+</section><section id="multi-value-conditions"><div class="header-wrapper"><h3 id="x6-4-multi-value-conditions"><bdi class="secno">6.4 </bdi>Multi-value Conditions</h3><a class="self-link" href="#multi-value-conditions" aria-label="Permalink for Section 6.4"></a></div>
+<p>Conditions can also evaluate over multi-valued expression results. Consider the following input record:</p>
+<aside class="ex-input"><pre><code class="json hljs" aria-busy="false"><span class="hljs-punctuation">[</span>
+  <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"item1"</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">"scores"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">10</span><span class="hljs-punctuation">,</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span> <span class="hljs-number">25</span><span class="hljs-punctuation">]</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">]</span>
+</code></pre>
+</aside><p>The mapping applies an <code>rml:condition</code> checking that each score is not equal to <code>0</code>:</p>
+<aside class="example" id="example-condition-multivalue"><div class="marker">
+    <a class="self-link" href="#example-condition-multivalue">Example<bdi> 6</bdi></a><span class="example-title">: Conditional Filtering on Multi-values</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Score_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#LogicalSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [ <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/item/{id}"</span> ] ;
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:validScore</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"scores"</span> ;
+            <span class="hljs-symbol">rml:condition</span> [
+                <span class="hljs-symbol">rml:functionExecution</span> [
+                    <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">rml-fn:notEquals</span> ;
+                    <span class="hljs-symbol">rml:input</span> [
+                        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">rml-fn:param</span> ;
+                        <span class="hljs-symbol">rml:inputValueMap</span> [ <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"scores"</span> ]
+                    ] , [
+                        <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">rml-fn:compared</span> ;
+                        <span class="hljs-symbol">rml:inputValue</span> <span class="hljs-string">"0"</span>
+                    ]
+                ] ;
+                <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">rml-fn:boolOut</span>
+            ]
+        ]
+    ] .
+</code></pre>
+</aside>
+</aside><p>Because only two values (<code>10</code> and <code>25</code>) satisfy the condition <code>score != 0</code>, only two triples are emitted for that iteration:</p>
+<aside class="ex-output"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;http://example.com/item/item1&gt;</span> <span class="hljs-symbol">ex:validScore</span> <span class="hljs-string">"10"</span> .
+<span class="hljs-literal">&lt;http://example.com/item/item1&gt;</span> <span class="hljs-symbol">ex:validScore</span> <span class="hljs-string">"25"</span> .
+</code></pre>
+</aside></section><section id="joining-using-data-transformations"><div class="header-wrapper"><h3 id="x6-5-joining-using-data-transformations"><bdi class="secno">6.5 </bdi>Joining Using Data Transformations</h3><a class="self-link" href="#joining-using-data-transformations" aria-label="Permalink for Section 6.5"></a></div>
+<p>When performing joins across heterogeneous data sources where foreign keys do not share identical literal representations (e.g. inconsistent case, differing encodings, or extraneous prefixes), function executions can be applied within <a href="https://w3id.org/rml/core/spec#dfn-join-condition">join conditions</a>.</p>
+<p>Because a child map (<code>rml:childMap</code>) and parent map (<code>rml:parentMap</code>) are defined in [<cite><a class="bibref" data-link-type="biblio" href="#bib-rml-core" title="RML-Core">RML-Core</a></cite>] as <a href="https://w3id.org/rml/core/spec#dfn-expression-map">expression maps</a>, either can be specified as a <a data-link-type="dfn|abstract-op" href="#dfn-function-valued-expression-map" class="internalDFN" id="ref-for-dfn-function-valued-expression-map-5">Function-valued Expression Map</a>.</p>
+<p>The following example joins student records with their enrolled courses. In the child data source, the course identifier is stored in lowercase (e.g. <code>"cs101"</code>), whereas the parent data source stores course codes in uppercase (<code>"CS101"</code>). The join condition specifies an <code>rml:childMap</code> that executes <code>grel:toUppercase</code> on the child reference to match the parent <code>code</code>:</p>
+<aside class="example" id="example-join-transformation"><div class="marker">
+    <a class="self-link" href="#example-join-transformation">Example<bdi> 7</bdi></a><span class="example-title">: Joining with a Function-valued Child Map</span>
+  </div>
+<aside class="ex-mapping"><pre><code class="turtle hljs" aria-busy="false"><span class="hljs-literal">&lt;#Student_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#StudentsSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [ <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/student/{id}"</span> ] ;
+    <span class="hljs-symbol">rml:predicateObjectMap</span> [
+        <span class="hljs-symbol">rml:predicate</span> <span class="hljs-symbol">ex:enrolledIn</span> ;
+        <span class="hljs-symbol">rml:objectMap</span> [
+            <span class="hljs-symbol">rml:parentTriplesMap</span> <span class="hljs-literal">&lt;#Course_Mapping&gt;</span> ;
+            <span class="hljs-symbol">rml:joinCondition</span> [
+                <span class="hljs-comment"># Child map transforms lowercase 'course_code' to uppercase to match parent 'code'</span>
+                <span class="hljs-symbol">rml:childMap</span> [
+                    <span class="hljs-symbol">rml:functionExecution</span> [
+                        <span class="hljs-symbol">rml:function</span> <span class="hljs-symbol">grel:toUppercase</span> ;
+                        <span class="hljs-symbol">rml:input</span> [
+                            <span class="hljs-symbol">rml:parameter</span> <span class="hljs-symbol">grel:valueParam</span> ;
+                            <span class="hljs-symbol">rml:inputValueMap</span> [ <span class="hljs-symbol">rml:reference</span> <span class="hljs-string">"course_code"</span> ]
+                        ]
+                    ] ;
+                    <span class="hljs-symbol">rml:return</span> <span class="hljs-symbol">grel:stringOut</span>
+                ] ;
+                <span class="hljs-symbol">rml:parent</span> <span class="hljs-string">"code"</span>
+            ]
+        ]
+    ] .
+
+<span class="hljs-literal">&lt;#Course_Mapping&gt;</span>
+    <span class="hljs-symbol">rml:logicalSource</span> <span class="hljs-literal">&lt;#CoursesSource&gt;</span> ;
+    <span class="hljs-symbol">rml:subjectMap</span> [ <span class="hljs-symbol">rml:template</span> <span class="hljs-string">"http://example.com/course/{code}"</span> ] .
+</code></pre>
+</aside>
+</aside></section></section>
+
+
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="a-references"><bdi class="secno">A. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix A."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="a-1-normative-references"><bdi class="secno">A.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-fno">[FnO]</dt><dd>
+      <a href="https://w3id.org/function/spec/"><cite>Function Ontology (FnO)</cite></a>.  IDLab - imec - Ghent University. 10 November 2021. Unofficial Draft. URL: <a href="https://w3id.org/function/spec/">https://w3id.org/function/spec/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc2119/"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc2119/">https://www.rfc-editor.org/info/rfc2119/</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/info/rfc8174/"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/info/rfc8174/">https://www.rfc-editor.org/info/rfc8174/</a>
+    </dd><dt id="bib-rml-core">[RML-Core]</dt><dd>
+      <a href="https://w3id.org/rml/core/spec"><cite>RML-Core</cite></a>.  W3C. 16 March 2026. Draft Community Group Report. URL: <a href="https://w3id.org/rml/core/spec">https://w3id.org/rml/core/spec</a>
+    </dd></dl>
+  </section><section id="informative-references"><div class="header-wrapper"><h3 id="a-2-informative-references"><bdi class="secno">A.2 </bdi>Informative references</h3><a class="self-link" href="#informative-references" aria-label="Permalink for Appendix A.2"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-rdf11-concepts">[rdf11-concepts]</dt><dd>
+      <a href="https://www.w3.org/TR/rdf11-concepts/"><cite>RDF 1.1 Concepts and Abstract Syntax</cite></a>. Richard Cyganiak; David Wood; Markus Lanthaler.  W3C. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf11-concepts/">https://www.w3.org/TR/rdf11-concepts/</a>
+    </dd><dt id="bib-rml-cc">[RML-CC]</dt><dd>
+      <a href="https://w3id.org/rml/cc/spec"><cite>RML-CC: Collections and Containers in RML</cite></a>.  Knowledge Graph Construction W3C Community Group. 25 February 2025. Draft Community Group Report. URL: <a href="https://w3id.org/rml/cc/spec">https://w3id.org/rml/cc/spec</a>
+    </dd><dt id="bib-turtle">[turtle]</dt><dd>
+      <a href="https://www.w3.org/TR/turtle/"><cite>RDF 1.1 Turtle</cite></a>. Eric Prud'hommeaux; Gavin Carothers.  W3C. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/turtle/">https://www.w3.org/TR/turtle/</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><script id="respec-highlight-vars">(() => {
+// @ts-check
+
+if (document.respec) {
+  document.respec.ready.then(setupVarHighlighter);
+} else {
+  setupVarHighlighter();
+}
+
+function setupVarHighlighter() {
+  document
+    .querySelectorAll("var")
+    .forEach(varElem => varElem.addEventListener("click", highlightListener));
+}
+
+/**
+ * @param {MouseEvent} ev
+ */
+function highlightListener(ev) {
+  ev.stopPropagation();
+  const varElem = /** @type {HTMLElement} */ (ev.target);
+  const hightligtedElems = highlightVars(varElem);
+  const resetListener = () => {
+    const hlColor = getHighlightColor(varElem);
+    hightligtedElems.forEach(el => removeHighlight(el, hlColor));
+    [...HL_COLORS.keys()].forEach(key => HL_COLORS.set(key, true));
+  };
+  if (hightligtedElems.length) {
+    document.body.addEventListener("click", resetListener, { once: true });
+  }
+}
+
+// availability of highlight colors. colors from var.css
+const HL_COLORS = new Map([
+  ["respec-hl-c1", true],
+  ["respec-hl-c2", true],
+  ["respec-hl-c3", true],
+  ["respec-hl-c4", true],
+  ["respec-hl-c5", true],
+  ["respec-hl-c6", true],
+  ["respec-hl-c7", true],
+]);
+
+/**
+ * @param {HTMLElement} target
+ */
+function getHighlightColor(target) {
+  // return current colors if applicable
+  const { value } = target.classList;
+  const re = /respec-hl-\w+/;
+  const activeClass = re.test(value) && value.match(re);
+  if (activeClass) return activeClass[0];
+
+  // first color preference
+  if (HL_COLORS.get("respec-hl-c1") === true) return "respec-hl-c1";
+
+  // otherwise get some other available color
+  return [...HL_COLORS.keys()].find(c => HL_COLORS.get(c)) || "respec-hl-c1";
+}
+
+/**
+ * @param {HTMLElement} varElem
+ */
+function highlightVars(varElem) {
+  const textContent = norm(varElem.textContent);
+  const parent = /** @type {HTMLElement} */ (
+    varElem.closest(".algorithm, section")
+  );
+  if (!parent) return [];
+  const highlightColor = getHighlightColor(varElem);
+
+  const varsToHighlight = [...parent.querySelectorAll("var")].filter(
+    el =>
+      norm(el.textContent) === textContent &&
+      el.closest(".algorithm, section") === parent
+  );
+
+  // update availability of highlight color
+  const colorStatus = varsToHighlight[0].classList.contains("respec-hl");
+  HL_COLORS.set(highlightColor, colorStatus);
+
+  // highlight vars
+  if (colorStatus) {
+    varsToHighlight.forEach(el => removeHighlight(el, highlightColor));
+    return [];
+  } else {
+    varsToHighlight.forEach(el => addHighlight(el, highlightColor));
+  }
+  return varsToHighlight;
+}
+
+/**
+ * @param {HTMLElement} el
+ * @param {string} highlightColor
+ */
+function removeHighlight(el, highlightColor) {
+  el.classList.remove("respec-hl", highlightColor);
+  // clean up empty class attributes so they don't come in export
+  if (!el.classList.length) el.removeAttribute("class");
+}
+
+/**
+ * @param {HTMLElement} elem
+ * @param {string} highlightColor
+ */
+function addHighlight(elem, highlightColor) {
+  elem.classList.add("respec-hl", highlightColor);
+}
+
+/**
+ * Same as `norm` from src/core/utils, but our build process doesn't allow
+ * imports in runtime scripts, so duplicated here.
+ * @param {string} str
+ */
+function norm(str) {
+  return str.trim().replace(/\s+/g, " ");
+}
+})()</script><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+  setupCopyButtons();
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    // Copy buttons keep the panel open regardless of docked state.
+    if (target.closest(".dfn-panel-copy-btn")) {
+      return "none";
+    }
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLElement> */
+  const focusableElements = panel.querySelectorAll(
+    "a[href], button:not([disabled])"
+  );
+  // No need to trap focus
+  if (!focusableElements.length) return;
+
+  // Move focus to first anchor element
+  const first = focusableElements.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(focusableElements, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLElement>} focusableElements
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(focusableElements, panel, dfn) {
+  const lastIndex = focusableElements.length - 1;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        let index = [...focusableElements].indexOf(
+          /** @type {HTMLElement} */ (document.activeElement)
+        );
+        index += event.shiftKey ? -1 : +1;
+        if (index < 0) {
+          index = lastIndex;
+        } else if (index > lastIndex) {
+          index = 0;
+        }
+        focusableElements.item(index).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        if (
+          event.target instanceof HTMLElement &&
+          event.target.closest("a[href]")
+        ) {
+          hidePanel(panel);
+        }
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+
+function setupCopyButtons() {
+  document.body.addEventListener("click", event => {
+    // The icon is an SVG, which is an Element but not an HTMLElement.
+    const target = event.target;
+    const btn =
+      target instanceof Element && target.closest(".dfn-panel-copy-btn");
+    if (!btn) return;
+    const text = btn.querySelector("code")?.textContent;
+    if (!text) return;
+    navigator.clipboard?.writeText(text).then(
+      () => btn.ariaNotify?.("Copied"),
+      () => {}
+    );
+  });
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
