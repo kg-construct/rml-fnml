@@ -1,11 +1,9 @@
 # The functions of RML-FNML (http://w3id.org/rml/fn/, prefix rml-fn), described with FnO:
 # the built-in functions of "Built-in functions" (spec/section/builtin-functions.md),
-# and the other functions that the examples and test cases of RML-FNML and the specifications that build on it,
-# such as YARRRML, use (issue #44), so that they all refer to one set of FnO descriptions.
+# and the other functions that the examples and test cases of RML-FNML use,
+# so that they all refer to one set of FnO descriptions.
 #
-# - In RML, rml:parameter names an fno:Parameter and rml:return an fno:Output of this file, so they have no fno:predicate.
-# - The functions after the built-in ones say which function each replaces in the specification or the test cases (rdfs:seeAlso).
-# - A value is missing when the expression of its input gives no value for the record.
+# Note: In RML, rml:parameter names an fno:Parameter and rml:return an fno:Output of this file, so no fno:predicate are mentioned here to avoid confusion.
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix fno:     <https://w3id.org/function/ontology#> .
@@ -14,7 +12,7 @@
 @prefix rml-fn:  <http://w3id.org/rml/fn/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-# Built-in functions (spec/section/builtin-functions.md)
+# Built-in functions
 
 rml-fn:param
     a             fno:Parameter ;
@@ -170,73 +168,73 @@ rml-fn:pathOutput
 # String functions
 
 rml-fn:helloWorld
+# was <https://w3id.org/imec/idlab/function#alwaysReturnsABC>
     a                   fno:Function ;
     fno:name            "hello world" ;
     dcterms:description "Returns the string \"Hello World!\". It has no parameters." ;
-    rdfs:seeAlso        <http://example.com/functions/helloworld>, <https://w3id.org/imec/idlab/function#alwaysReturnsABC> ;
     fno:expects         ( ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:toUpperCase
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase>
     a                   fno:Function ;
     fno:name            "to upper case" ;
     dcterms:description "Returns the input in upper case." ;
-    rdfs:seeAlso        <http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase> ;
     fno:expects         ( rml-fn:input ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:toUpperCaseURL
+# was <https://w3id.org/imec/idlab/function#toUpperCaseURL>
     a                   fno:Function ;
     fno:name            "to upper case URL" ;
     dcterms:description "Returns the input in upper case, preceded by \"HTTP://\" when it does not start with it: \"http://example.com/venus\" gives \"HTTP://EXAMPLE.COM/VENUS\"." ;
-    rdfs:seeAlso        <https://w3id.org/imec/idlab/function#toUpperCaseURL> ;
     fno:expects         ( rml-fn:input ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:length
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_length>
     a                   fno:Function ;
     fno:name            "length" ;
     dcterms:description "Returns the number of characters of the input." ;
-    rdfs:seeAlso        <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_length> ;
     fno:expects         ( rml-fn:input ) ;
     fno:returns         ( rml-fn:integerOutput ) .
 
 rml-fn:substring
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_substring>
     a                   fno:Function ;
     fno:name            "substring" ;
     dcterms:description "Returns the part of the input from the character at index `from` (starting from 0) to the end. `from` equal to the length of the input gives the empty string; a larger `from` gives no value." ;
-    rdfs:seeAlso        <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_substring> ;
     fno:expects         ( rml-fn:input rml-fn:from ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:replace
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_replace>
     a                   fno:Function ;
     fno:name            "replace" ;
     dcterms:description "Returns the input with every occurrence of `find` replaced by `replacement`." ;
-    rdfs:seeAlso        <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_replace> ;
     fno:expects         ( rml-fn:input rml-fn:find rml-fn:replacement ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:escape
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#escape>
     a                   fno:Function ;
     fno:name            "escape" ;
     dcterms:description "Returns the input escaped for the mode: \"html\" gives \"Tom &amp; Jerry\" for \"Tom & Jerry\"." ;
-    rdfs:seeAlso        <http://users.ugent.be/~bjdmeest/function/grel.ttl#escape> ;
     fno:expects         ( rml-fn:input rml-fn:mode ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:schema
+# was <http://example.com/functions/schema>
     a                   fno:Function ;
     fno:name            "schema term" ;
     dcterms:description "Returns the string \"https://schema.org/\" followed by the input." ;
-    rdfs:seeAlso        <http://example.com/functions/schema> ;
     fno:expects         ( rml-fn:input ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
 rml-fn:parseURL
+# was <http://example.com/functions/parseURL>
     a                   fno:Function ;
     fno:name            "parse URL" ;
     dcterms:description "Returns the protocol, the domain, and the path of a URL of the form \"{protocol}://{domain}/{path}\": \"https://alice.example.org/about\" gives \"https\", \"alice.example.org\", and \"about\"." ;
-    rdfs:seeAlso        <http://example.com/functions/parseURL> ;
     fno:expects         ( rml-fn:input ) ;
     fno:returns         ( rml-fn:protocolOutput rml-fn:domainOutput rml-fn:pathOutput ) .
