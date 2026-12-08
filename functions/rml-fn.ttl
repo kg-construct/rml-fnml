@@ -223,14 +223,6 @@ rml-fn:escape
     fno:expects         ( rml-fn:input rml-fn:mode ) ;
     fno:returns         ( rml-fn:stringOutput ) .
 
-rml-fn:schema
-# was <http://example.com/functions/schema>
-    a                   fno:Function ;
-    fno:name            "schema term" ;
-    dcterms:description "Returns the string \"https://schema.org/\" followed by the input." ;
-    fno:expects         ( rml-fn:input ) ;
-    fno:returns         ( rml-fn:stringOutput ) .
-
 rml-fn:parseURL
 # was <http://example.com/functions/parseURL>
     a                   fno:Function ;
