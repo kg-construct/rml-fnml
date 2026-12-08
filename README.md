@@ -6,6 +6,7 @@ The FNML specification, SHACL shapes, test-cases, and ontology.
 - Ontology: http://w3id.org/rml/fnml/
 - SHACL shapes: http://w3id.org/rml/fnml/shapes
 - Test-cases: https://w3id.org/rml/fnml/test-cases - [test-cases](./test-cases)
+- Functions (`rml-fn:`, `http://w3id.org/rml/fn/`), described with FnO: [functions/rml-fn.ttl](./functions/rml-fn.ttl)
 
 ## Specification
 
