@@ -112,9 +112,11 @@ As parameter input values are represented using <a data-cite="RML-Core#dfn-term-
 
 ### Multi-value Processing
 
-Aligned with the other RML specifications, when an input expression yields multiple values for a single logical iteration, the function execution is evaluated for each value in sequence:
+Aligned with the other RML specifications, when an input expression yields multiple values for a single logical iteration, the function execution is evaluated once per value, in order: if an input expression yields `"a"`, `"b"`, and `"c"`, the function is executed three times, with an output for each.
 
-If an input expression yields `"a"`, `"b"`, and `"c"`, the function execution is evaluated against each individual item in that order, producing corresponding outputs for each item.
+When several input expressions yield multiple values, the function execution is evaluated once per combination of their values, as a template in [[RML-Core]] gives one value per combination of the values of its references: inputs that yield `"a"`, `"b"` and `"1"`, `"2"` give four executions (`a`,`1`; `a`,`2`; `b`,`1`; `b`,`2`).
+
+<div class="ednote">Passing the values of a multi-valued input as one list instead is discussed in <a href="https://github.com/kg-construct/rml-fnml/issues/88">#88</a>.</div>
 
 ### Multi-value Conditions
 

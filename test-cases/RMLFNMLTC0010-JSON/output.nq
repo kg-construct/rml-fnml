@@ -1,0 +1,4 @@
+<http://example.com/s> <http://example.com/p> "xx" .
+<http://example.com/s> <http://example.com/p> "xy" .
+<http://example.com/s> <http://example.com/p> "yx" .
+<http://example.com/s> <http://example.com/p> "yy" .
