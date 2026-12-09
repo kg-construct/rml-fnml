@@ -37,11 +37,11 @@ Return: `rml-fn:boolOut` (`xsd:boolean`)
 
 ### `rml-fn:IF` {#fn-if}
 
-Returns `thenValue` if `boolParam` evaluates to true; otherwise returns `elseValue`.
+Returns `thenValue` if `boolParam` evaluates to true; otherwise returns `elseValue`, or no value if `elseValue` is not given.
 
 Parameters: 
 - `rml-fn:boolParam` (`xsd:boolean`)
 - `rml-fn:thenValue`
-- `rml-fn:elseValue`
+- `rml-fn:elseValue` (optional)
   
 Return: `rml-fn:resultOut`
