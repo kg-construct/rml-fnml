@@ -1,0 +1,232 @@
+# The functions of RML-FNML (http://w3id.org/rml/fn/, prefix rml-fn), described with FnO:
+# the built-in functions of "Built-in functions" (spec/section/builtin-functions.md),
+# and the other functions that the examples and test cases of RML-FNML use,
+# so that they all refer to one set of FnO descriptions.
+#
+# Note: In RML, rml:parameter names an fno:Parameter and rml:return an fno:Output of this file, so no fno:predicate are mentioned here to avoid confusion.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix fno:     <https://w3id.org/function/ontology#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rml-fn:  <http://w3id.org/rml/fn/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# Built-in functions
+
+rml-fn:param
+    a             fno:Parameter ;
+    fno:name      "param" ;
+    rdfs:label    "param" ;
+    fno:type      xsd:anyAtomicType ;
+    fno:required  true .
+
+rml-fn:compared
+    a             fno:Parameter ;
+    fno:name      "compared" ;
+    rdfs:label    "compared" ;
+    fno:type      xsd:anyAtomicType ;
+    fno:required  true .
+
+rml-fn:boolParam
+    a             fno:Parameter ;
+    fno:name      "bool param" ;
+    rdfs:label    "bool param" ;
+    fno:type      xsd:boolean ;
+    fno:required  true .
+
+rml-fn:thenValue
+    a             fno:Parameter ;
+    fno:name      "then value" ;
+    rdfs:label    "then value" ;
+    fno:required  true .
+
+rml-fn:elseValue
+    a             fno:Parameter ;
+    fno:name      "else value" ;
+    rdfs:label    "else value" ;
+    fno:required  false .
+
+rml-fn:boolOut
+    a             fno:Output ;
+    fno:name      "bool output" ;
+    rdfs:label    "bool output" ;
+    fno:type      xsd:boolean .
+
+rml-fn:resultOut
+    a             fno:Output ;
+    fno:name      "result output" ;
+    rdfs:label    "result output" .
+
+rml-fn:isNull
+    a                   fno:Function ;
+    fno:name            "is null" ;
+    dcterms:description "Returns true if the input is null or empty; otherwise false." ;
+    fno:expects         ( rml-fn:param ) ;
+    fno:returns         ( rml-fn:boolOut ) .
+
+rml-fn:isNotNull
+    a                   fno:Function ;
+    fno:name            "is not null" ;
+    dcterms:description "Returns true if the input is not null and not empty; otherwise false." ;
+    fno:expects         ( rml-fn:param ) ;
+    fno:returns         ( rml-fn:boolOut ) .
+
+rml-fn:equals
+    a                   fno:Function ;
+    fno:name            "equals" ;
+    dcterms:description "Returns true if the two inputs are equal according to SPARQL operator semantics; otherwise false." ;
+    fno:expects         ( rml-fn:param rml-fn:compared ) ;
+    fno:returns         ( rml-fn:boolOut ) .
+
+rml-fn:notEquals
+    a                   fno:Function ;
+    fno:name            "not equals" ;
+    dcterms:description "Returns true if the two inputs are not equal; otherwise false." ;
+    fno:expects         ( rml-fn:param rml-fn:compared ) ;
+    fno:returns         ( rml-fn:boolOut ) .
+
+rml-fn:IF
+    a                   fno:Function ;
+    fno:name            "if" ;
+    dcterms:description "Returns thenValue if boolParam evaluates to true; otherwise returns elseValue." ;
+    fno:expects         ( rml-fn:boolParam rml-fn:thenValue rml-fn:elseValue ) ;
+    fno:returns         ( rml-fn:resultOut ) .
+
+# Other functions
+
+# Parameters
+
+rml-fn:input
+    a             fno:Parameter ;
+    fno:name      "input" ;
+    rdfs:label    "input" ;
+    fno:type      xsd:string ;
+    fno:required  true .
+
+rml-fn:from
+    a             fno:Parameter ;
+    fno:name      "from" ;
+    rdfs:label    "from" ;
+    fno:type      xsd:integer ;
+    fno:required  true .
+
+rml-fn:find
+    a             fno:Parameter ;
+    fno:name      "find" ;
+    rdfs:label    "find" ;
+    fno:type      xsd:string ;
+    fno:required  true .
+
+rml-fn:replacement
+    a             fno:Parameter ;
+    fno:name      "replacement" ;
+    rdfs:label    "replacement" ;
+    fno:type      xsd:string ;
+    fno:required  true .
+
+rml-fn:mode
+    a             fno:Parameter ;
+    fno:name      "mode" ;
+    rdfs:label    "mode" ;
+    rdfs:comment  "One of \"html\", \"xml\", \"csv\", \"url\", and \"javascript\"." ;
+    fno:type      xsd:string ;
+    fno:required  true .
+
+# Outputs
+
+rml-fn:stringOutput
+    a             fno:Output ;
+    fno:name      "string output" ;
+    rdfs:label    "string output" ;
+    fno:type      xsd:string .
+
+rml-fn:integerOutput
+    a             fno:Output ;
+    fno:name      "integer output" ;
+    rdfs:label    "integer output" ;
+    fno:type      xsd:integer .
+
+rml-fn:protocolOutput
+    a             fno:Output ;
+    fno:name      "protocol output" ;
+    rdfs:label    "protocol output" ;
+    fno:type      xsd:string .
+
+rml-fn:domainOutput
+    a             fno:Output ;
+    fno:name      "domain output" ;
+    rdfs:label    "domain output" ;
+    fno:type      xsd:string .
+
+rml-fn:pathOutput
+    a             fno:Output ;
+    fno:name      "path output" ;
+    rdfs:label    "path output" ;
+    fno:type      xsd:string .
+
+# String functions
+
+rml-fn:helloWorld
+# was <https://w3id.org/imec/idlab/function#alwaysReturnsABC>
+    a                   fno:Function ;
+    fno:name            "hello world" ;
+    dcterms:description "Returns the string \"Hello World!\". It has no parameters." ;
+    fno:expects         ( ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:toUpperCase
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#toUpperCase>
+    a                   fno:Function ;
+    fno:name            "to upper case" ;
+    dcterms:description "Returns the input in upper case." ;
+    fno:expects         ( rml-fn:input ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:toUpperCaseURL
+# was <https://w3id.org/imec/idlab/function#toUpperCaseURL>
+    a                   fno:Function ;
+    fno:name            "to upper case URL" ;
+    dcterms:description "Returns the input in upper case, preceded by \"HTTP://\" when it does not start with it: \"http://example.com/venus\" gives \"HTTP://EXAMPLE.COM/VENUS\"." ;
+    fno:expects         ( rml-fn:input ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:length
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_length>
+    a                   fno:Function ;
+    fno:name            "length" ;
+    dcterms:description "Returns the number of characters of the input." ;
+    fno:expects         ( rml-fn:input ) ;
+    fno:returns         ( rml-fn:integerOutput ) .
+
+rml-fn:substring
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_substring>
+    a                   fno:Function ;
+    fno:name            "substring" ;
+    dcterms:description "Returns the part of the input from the character at index `from` (starting from 0) to the end. `from` equal to the length of the input gives the empty string; a larger `from` gives no value." ;
+    fno:expects         ( rml-fn:input rml-fn:from ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:replace
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#string_replace>
+    a                   fno:Function ;
+    fno:name            "replace" ;
+    dcterms:description "Returns the input with every occurrence of `find` replaced by `replacement`." ;
+    fno:expects         ( rml-fn:input rml-fn:find rml-fn:replacement ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:escape
+# was <http://users.ugent.be/~bjdmeest/function/grel.ttl#escape>
+    a                   fno:Function ;
+    fno:name            "escape" ;
+    dcterms:description "Returns the input escaped for the mode: \"html\" gives \"Tom &amp; Jerry\" for \"Tom & Jerry\"." ;
+    fno:expects         ( rml-fn:input rml-fn:mode ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
+
+rml-fn:parseURL
+# was <http://example.com/functions/parseURL>
+    a                   fno:Function ;
+    fno:name            "parse URL" ;
+    dcterms:description "Returns the protocol, the domain, and the path of a URL of the form \"{protocol}://{domain}/{path}\": \"https://alice.example.org/about\" gives \"https\", \"alice.example.org\", and \"about\"." ;
+    fno:expects         ( rml-fn:input ) ;
+    fno:returns         ( rml-fn:protocolOutput rml-fn:domainOutput rml-fn:pathOutput ) .

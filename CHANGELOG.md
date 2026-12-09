@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## Added
 
 - condition test
+- FnO descriptions of the functions of `rml-fn:` (`functions/rml-fn.ttl`): the built-in functions, and the functions that the examples and test cases use
 
 ## Changed
 
