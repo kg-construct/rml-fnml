@@ -46,6 +46,8 @@ grel:stringOut
 
 ### Built-in set of functions {#builtin-functions}
 
+The functions of this section are in the namespace `rml-fn:` (`http://w3id.org/rml/fn/`), and [functions/rml-fn.ttl](https://kg-construct.github.io/rml-fnml/functions/rml-fn.ttl) describes them with [[FnO]].
+
 To support conditional expressions (`rml:condition`), conforming RML processors MUST support the following functions:
 
 <div class="ednote" title="Functions for condition">
@@ -65,3 +67,4 @@ We previously mentioned that these functions were mandatory for conditions:
 | `fns:` | `http://example.com/fns#` |
 </div>
 
+<div data-include="section/builtin-functions.md" data-include-format="markdown"></div>

@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - updated test cases metadata
 - corrected test case RMLFNMLTC0041-CSV
+- "Built-in set of functions" describes all functions of `functions/rml-fn.ttl`, inside its section
 
 ## v0.3.1
 
