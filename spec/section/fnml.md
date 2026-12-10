@@ -57,6 +57,7 @@ As an alternative to adding <code>rml:condition</code> directly to <code>rml:Exp
 | `rml:condition` | `rml:ExpressionMap` | `rml:ExpressionMap` |
 
 * The value of `rml:condition` MUST be an `rml:ExpressionMap`.
+* An expression map with several `rml:condition` properties generates a value only when every condition holds, as if the `rml-fn:IF` executions below were nested.
 * The evaluated condition MUST return an `xsd:boolean` value.
 
 #### Evaluation Semantics

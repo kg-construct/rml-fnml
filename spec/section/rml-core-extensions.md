@@ -11,7 +11,7 @@ An <a data-cite="RML-Core#dfn-expression-map">expression map</a> MUST have one o
 
 An expression map that specifies `rml:functionExecution` is termed a [=Function-valued Expression Map=]. A Function-valued Expression Map MUST have zero or one `rml:returnMap` property (or `rml:return` shortcut property).
 
-Additionally, an <a data-cite="RML-Core#dfn-expression-map">expression map</a> MUST have zero or one `rml:condition` property.
+Additionally, an <a data-cite="RML-Core#dfn-expression-map">expression map</a> MAY have zero or more `rml:condition` properties.
 
 An <a data-cite="RML-Core#dfn-rml-processor">RML processor</a> conforming to RML-FNML MUST support the `rml:functionExecution` and `rml:condition` properties on an <a data-cite="RML-Core#dfn-expression-map">expression map</a>.
 
