@@ -20,4 +20,5 @@ An <a data-cite="RML-Core#dfn-rml-processor">RML processor</a> conforming to RML
 RML-FNML extends the [[[RML-Core]]] default term type rules. If a <a data-cite="RML-Core#dfn-term-map">term map</a> does not specify an `rml:termType` property, its default <a data-cite="RML-Core#dfn-term-type">term type</a> is:
 
 * `rml:Literal`, if it is an <a data-cite="RML-Core#dfn-object-map">object map</a> and it is a [=Function-valued Expression Map=].
+* `rml:Literal`, if it is an input value map (`rml:inputValueMap`), unless it is constant-valued with an IRI.
 * As specified in [[[RML-Core]]], otherwise (i.e. `rml:IRI` when used as subject map, predicate map, or graph map).
