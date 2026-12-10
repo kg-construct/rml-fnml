@@ -8,32 +8,31 @@ Functions in RML-FNML are declared independently of any programming language or 
 
 A complete [[FnO]] declaration defines the function identifier, its metadata, its expected input parameters, and its declared outputs:
 
-<aside class="example" id="example-fno-declaration" title="FnO Function Declaration for toUppercase">
+<aside class="example" id="example-fno-declaration" title="FnO Function Declaration for rml-fn:toUpperCase">
 <aside class="ex-mapping">
 
 ```turtle
 # Function Declaration
-grel:toUpperCase
+rml-fn:toUpperCase
     a                   fno:Function ;
-    fno:name            "to Uppercase" ;
-    rdfs:label          "to Uppercase" ;
-    dcterms:description "Returns the input string with all letters converted to upper case." ;
-    fno:expects         ( grel:valueParam ) ;
-    fno:returns         ( grel:stringOut ) .
+    fno:name            "to upper case" ;
+    dcterms:description "Returns the input in upper case." ;
+    fno:expects         ( rml-fn:input ) ;
+    fno:returns         ( rml-fn:stringOutput ) .
 
 # Parameter Declaration
-grel:valueParam
+rml-fn:input
     a             fno:Parameter ;
-    fno:name      "input value" ;
-    rdfs:label    "input value" ;
+    fno:name      "input" ;
+    rdfs:label    "input" ;
     fno:type      xsd:string ;
-    fno:required  "true"^^xsd:boolean .
+    fno:required  true .
 
 # Output Declaration
-grel:stringOut
+rml-fn:stringOutput
     a             fno:Output ;
-    fno:name      "output string" ;
-    rdfs:label    "output string" ;
+    fno:name      "string output" ;
+    rdfs:label    "string output" ;
     fno:type      xsd:string .
 ```
 
@@ -45,6 +44,8 @@ grel:stringOut
 * `fno:Output`: Declares a returned output entity. Conforming Return Maps reference this IRI.
 
 ### Built-in set of functions {#builtin-functions}
+
+The functions of this section are in the namespace `rml-fn:` (`http://w3id.org/rml/fn/`), and [functions/rml-fn.ttl](https://kg-construct.github.io/rml-fnml/functions/rml-fn.ttl) describes them with [[FnO]].
 
 To support conditional expressions (`rml:condition`), conforming RML processors MUST support the following functions:
 
@@ -65,3 +66,4 @@ We previously mentioned that these functions were mandatory for conditions:
 | `fns:` | `http://example.com/fns#` |
 </div>
 
+<div data-include="section/builtin-functions.md" data-include-format="markdown"></div>
