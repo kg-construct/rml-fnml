@@ -42,6 +42,10 @@ def main(spec: str):
                 input1 = 'student.csv'
                 input_format1 = 'text/csv'
 
+            if os.path.exists(os.path.join(testcase, 'data.json')):
+                input1 = 'data.json'
+                input_format1 = 'application/json'
+
             # Mapping file
             if os.path.exists(os.path.join(testcase, 'mapping.ttl')):
                mapping_file = 'mapping.ttl'
