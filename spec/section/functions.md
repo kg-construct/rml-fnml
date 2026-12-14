@@ -53,15 +53,11 @@ To support conditional expressions (`rml:condition`), conforming RML processors 
 We previously mentioned that these functions were mandatory for conditions:
 </p>
 <ul>
-  <li><code>fns:isNull</code></li>
-  <li><code>fns:isNotNull</code></li>
-  <li><code>fns:equals</code></li>
-  <li><code>fns:notEquals</code></li>
-  <li><code>fns:IF</code></li>
+  <li><code>rml-fn:isNull</code></li>
+  <li><code>rml-fn:isNotNull</code></li>
+  <li><code>rml-fn:equals</code></li>
+  <li><code>rml-fn:notEquals</code></li>
+  <li><code>rml-fn:IF</code></li>
 </ul>
-
-| Prefix | Namespace                 |
-| ------ | ------------------------- |
-| `fns:` | `http://example.com/fns#` |
 </div>
 
