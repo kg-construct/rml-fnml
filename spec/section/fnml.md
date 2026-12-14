@@ -32,8 +32,8 @@ A [=Function-valued Expression Map=] MUST have:
 A <dfn>Return Map</dfn> (`rml:ReturnMap`) is a <a data-cite="RML-Core#dfn-term-map">Term Map</a> that MUST generate an IRI specifying the <a data-cite="FnO#dfn-output">output</a> of the referenced <a data-cite="FnO#dfn-function-declaration">function</a>.
 The property `rml:return` is the <a data-cite="RML-Core#dfn-constant-shortcut-properties">constant shortcut property</a> of `rml:returnMap`.
 
-<p class="note" title="Return Map Reference Target">
-A Return Map (or its <code>rml:return</code> shortcut) refers to the <code>fno:Output</code> instance (such as <code>grel:stringOut</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:stringOutput</code>).
+<p class="note">
+A Return Map (or its <code>rml:return</code> shortcut) refers to the <code>fno:Output</code> instance (such as <code>grel:stringOut</code> for <code>grel:toUpperCase</code>), rather than its <code>fno:predicate</code> property IRI (such as <code>grel:stringOutput</code>).
 </p>
 
 If `rml:returnMap` and `rml:return` are omitted, the first return value declared in the `fno:returns` list of the referenced <a data-cite="FnO#dfn-function-declaration">function</a> is used by default.
@@ -101,19 +101,16 @@ is equivalent to:
 ### Function Execution (`rml:FunctionExecution`) {#function-execution}
 
 A <dfn>Function Execution</dfn> (`rml:FunctionExecution`) is a construct that represents an invocation of an [[FnO]] <a data-cite="FnO#dfn-function-declaration">function</a>.
-It binds concrete values to the function's <a data-cite="FnO#dfn-parameter">parameters</a> via [=Input=]s, and specifies the target function to execute via a [=Function Map=].
+It binds concrete values to the function's <a data-cite="FnO#dfn-parameter">parameters</a> via [=Input=]s, and specifies the target [[FnO]] <a data-cite="FnO#dfn-function-declaration">function</a> to execute.
 
-* An `rml:FunctionExecution` MUST have exactly one [=Function Map=] specified via the `rml:functionMap` property, or via the `rml:function` shortcut property.
+* An `rml:FunctionExecution` MUST specify exactly one [[FnO]] <a data-cite="FnO#dfn-function-declaration">function</a> IRI via the `rml:function` property, or MAY instead specify a [=Function Map=] via the `rml:functionMap` property.
 * An `rml:FunctionExecution` MAY have zero or more [=Input=] properties specified via the `rml:input` property.
 
 | Property | Domain | Range |
 | :--- | :--- | :--- |
-| `rml:functionMap` | `rml:FunctionExecution` | `rml:FunctionMap` |
 | `rml:function` | `rml:FunctionExecution` | `fno:Function` |
+| `rml:functionMap` | `rml:FunctionExecution` | `rml:FunctionMap` |
 | `rml:input` | `rml:FunctionExecution` | `rml:Input` |
-
-A <dfn>Function Map</dfn> (`rml:FunctionMap`) is a <a data-cite="RML-Core#dfn-term-map">Term Map</a> that MUST generate an IRI. That IRI specifies the referenced [[FnO]] <a data-cite="FnO#dfn-function-declaration">function</a>.
-The property `rml:function` is the <a data-cite="RML-Core#dfn-constant-shortcut-properties">constant shortcut property</a> of `rml:functionMap`.
 
 #### Execution Reuse
 
@@ -130,13 +127,15 @@ See [Function Execution Reuse](#execution-reuse) for an example illustrating how
 </p>
 </div>
 
-#### Dynamic Function Selection (`rml:functionMap`)
+#### Function Map (`rml:FunctionMap`)
 
-When the target function is constant, the shortcut property `rml:function` is used. Alternatively, an explicit `rml:functionMap` allows the target function IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., dynamically selecting a parsing, hashing, or conversion function based on a data field).
+A <dfn>Function Map</dfn> (`rml:FunctionMap`) is a <a data-cite="RML-Core#dfn-term-map">Term Map</a> that MUST generate an IRI specifying the referenced [[FnO]] <a data-cite="FnO#dfn-function-declaration">function</a>.
+
+As an alternative to `rml:function`, an `rml:functionMap` allows the target function IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., dynamically selecting a parsing, hashing, or conversion function based on a data field). Conforming <a data-cite="RML-Core#dfn-rml-processor">RML processors</a> MUST support `rml:function` and MAY support `rml:functionMap`.
 
 <div class="ednote" title="Issue #84: Dynamic Function Selection">
 <p>
-We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a> to share concrete use cases for dynamic function selection and help determine requirement levels (such as SHOULD, MUST, or optional provision).
+Support for <code>rml:functionMap</code> is currently optional rather than required while awaiting concrete real-world use cases. We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a>.
 </p>
 </div>
 
@@ -144,30 +143,29 @@ We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/iss
 
 An <dfn>Input</dfn> (`rml:Input`) is a construct that provides a pairwise connection between a [[FnO]] <a data-cite="FnO#dfn-parameter">parameter</a> and an input value generated from the logical iteration.
 
-* An `rml:Input` MUST have exactly one [=Parameter Map=] specified via the `rml:parameterMap` property, or via the `rml:parameter` shortcut property.
+* An `rml:Input` MUST specify exactly one [[FnO]] <a data-cite="FnO#dfn-parameter">parameter</a> IRI via the `rml:parameter` property, or MAY instead specify a [=Parameter Map=] via the `rml:parameterMap` property.
 * An `rml:Input` MUST have exactly one input value map specified via the `rml:inputValueMap` property, or via the `rml:inputValue` shortcut property.
 
 | Property | Domain | Range |
 | :--- | :--- | :--- |
-| `rml:parameterMap` | `rml:Input` | `rml:ParameterMap` |
 | `rml:parameter` | `rml:Input` | `fno:Parameter` |
+| `rml:parameterMap` | `rml:Input` | `rml:ParameterMap` |
 | `rml:inputValueMap` | `rml:Input` | `rml:TermMap` |
 | `rml:inputValue` | `rml:Input` | `rdfs:Resource` |
 
-A <dfn>Parameter Map</dfn> (`rml:ParameterMap`) is a <a data-cite="RML-Core#dfn-term-map">Term Map</a> that MUST generate an IRI. That IRI specifies the referenced [[FnO]] <a data-cite="FnO#dfn-parameter">parameter</a>.
-The property `rml:parameter` is the <a data-cite="RML-Core#dfn-constant-shortcut-properties">constant shortcut property</a> of `rml:parameterMap`.
-
-<p class="note" title="Parameter Map Reference Target">
-A Parameter Map (or its <code>rml:parameter</code> shortcut) refers to the <code>fno:Parameter</code> instance (such as <code>grel:valueParam</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:valueParameter</code>).
+<p class="note">
+The <code>rml:parameter</code> property (or an <code>rml:ParameterMap</code>) refers to the <code>fno:Parameter</code> instance (such as <code>grel:valueParam</code> for <code>grel:toUpperCase</code>), rather than its <code>fno:predicate</code> property IRI (such as <code>grel:valueParameter</code>).
 </p>
 
-#### Dynamic Parameter Mapping (`rml:parameterMap`)
+#### Parameter Map (`rml:ParameterMap`)
 
-When the target parameter is constant, the shortcut property `rml:parameter` is used. Alternatively, an explicit `rml:ParameterMap` allows the target parameter IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., when binding parameters dynamically for key-value structures or dynamic attributes).
+A <dfn>Parameter Map</dfn> (`rml:ParameterMap`) is a <a data-cite="RML-Core#dfn-term-map">Term Map</a> that MUST generate an IRI specifying the referenced [[FnO]] <a data-cite="FnO#dfn-parameter">parameter</a>.
+
+As an alternative to `rml:parameter`, an `rml:parameterMap` allows the target parameter IRI to be determined dynamically per logical iteration from data values in the logical source (e.g., when binding parameters dynamically for key-value structures or dynamic attributes). Conforming <a data-cite="RML-Core#dfn-rml-processor">RML processors</a> MUST support `rml:parameter` and MAY support `rml:parameterMap`.
 
 <div class="ednote" title="Issue #84: Dynamic Parameter Mapping">
 <p>
-We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a> to share concrete use cases for dynamic parameter mapping and help determine requirement levels.
+Support for <code>rml:parameterMap</code> is currently optional rather than required while awaiting concrete real-world use cases. We invite user feedback on <a href="https://github.com/kg-construct/rml-fnml/issues/84">Issue #84</a>.
 </p>
 </div>
 
