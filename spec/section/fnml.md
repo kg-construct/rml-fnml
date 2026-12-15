@@ -91,7 +91,7 @@ is equivalent to:
                 rml:return rml-fn:boolOut
             ]
         ] , [
-            rml:parameter rml-fn:expressionParam ;
+            rml:parameter rml-fn:thenValue ;
             rml:inputValue "[Default Title]"
         ]
     ]
