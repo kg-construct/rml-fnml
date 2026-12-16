@@ -33,7 +33,7 @@ A <dfn>Return Map</dfn> (`rml:ReturnMap`) is a <a data-cite="RML-Core#dfn-term-m
 The property `rml:return` is the <a data-cite="RML-Core#dfn-constant-shortcut-properties">constant shortcut property</a> of `rml:returnMap`.
 
 <p class="note" title="Return Map Reference Target">
-A Return Map (or its <code>rml:return</code> shortcut) refers to the <code>fno:Output</code> instance (such as <code>grel:stringOut</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:stringOutput</code>).
+A Return Map (or its <code>rml:return</code> shortcut) refers to the <code>fno:Output</code> instance (such as <code>rml-fn:stringOutput</code>), rather than the property IRI that its FnO description may give with <code>fno:predicate</code>.
 </p>
 
 If `rml:returnMap` and `rml:return` are omitted, the first return value declared in the `fno:returns` list of the referenced <a data-cite="FnO#dfn-function-declaration">function</a> is used by default.
@@ -158,7 +158,7 @@ A <dfn>Parameter Map</dfn> (`rml:ParameterMap`) is a <a data-cite="RML-Core#dfn-
 The property `rml:parameter` is the <a data-cite="RML-Core#dfn-constant-shortcut-properties">constant shortcut property</a> of `rml:parameterMap`.
 
 <p class="note" title="Parameter Map Reference Target">
-A Parameter Map (or its <code>rml:parameter</code> shortcut) refers to the <code>fno:Parameter</code> instance (such as <code>grel:valueParam</code>), rather than the <code>fno:predicate</code> property IRI (such as <code>grel:valueParameter</code>).
+A Parameter Map (or its <code>rml:parameter</code> shortcut) refers to the <code>fno:Parameter</code> instance (such as <code>rml-fn:input</code>), rather than the property IRI that its FnO description may give with <code>fno:predicate</code>.
 </p>
 
 #### Dynamic Parameter Mapping (`rml:parameterMap`)
@@ -179,7 +179,7 @@ The property `rml:inputValue` is the <a data-cite="RML-Core#dfn-constant-shortcu
 
 ### Complete Mapping Example
 
-The following example shows an object map that executes `grel:toUppercase` on the `name` reference, capturing the `grel:stringOut` return, and using `rml:condition` to only generate terms when `name` is not null:
+The following example shows an object map that executes `rml-fn:toUpperCase` on the `name` reference, capturing the `rml-fn:stringOutput` return, and using `rml:condition` to only generate terms when `name` is not null:
 
 <aside class="example" id="example-complete-mapping" title="Function-valued Expression Map with Condition">
 <aside class="ex-mapping">
@@ -195,7 +195,7 @@ The following example shows an object map that executes `grel:toUppercase` on th
         rml:objectMap [
             # Function-valued Expression Map
             rml:functionExecution <#UppercaseExecution> ;
-            rml:return grel:stringOut ;
+            rml:return rml-fn:stringOutput ;
             # Condition shortcut: only generate when name is not null
             rml:condition [
                 rml:functionExecution [
@@ -211,10 +211,10 @@ The following example shows an object map that executes `grel:toUppercase` on th
     ] .
 
 <#UppercaseExecution> a rml:FunctionExecution ;
-    rml:function grel:toUppercase ;
+    rml:function rml-fn:toUpperCase ;
     rml:input [
         a rml:Input ;
-        rml:parameter grel:valueParam ;
+        rml:parameter rml-fn:input ;
         rml:inputValueMap [ rml:reference "name" ]
     ] .
 ```

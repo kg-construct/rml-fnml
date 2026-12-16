@@ -73,36 +73,36 @@ As parameter input values are represented using <a data-cite="RML-Core#dfn-term-
 <#NameMapping>
     rml:predicate ex:title ;
     rml:objectMap [
-        # Outer function: toUppercase
+        # Outer function: toUpperCase
         rml:functionExecution <#UppercaseExecution> ;
-        rml:return grel:stringOut
+        rml:return rml-fn:stringOutput
     ] .
 
 <#UppercaseExecution> a rml:FunctionExecution ;
-    rml:function grel:toUppercase ;
+    rml:function rml-fn:toUpperCase ;
     rml:input [
         a rml:Input ;
-        rml:parameter grel:valueParam ;
+        rml:parameter rml-fn:input ;
         # Inner function: replace spaces with dashes
         rml:inputValueMap [
             rml:functionExecution <#ReplaceExecution> ;
-            rml:return grel:stringOut
+            rml:return rml-fn:stringOutput
         ]
     ] .
 
 <#ReplaceExecution> a rml:FunctionExecution ;
-    rml:function grel:string_replace ;
+    rml:function rml-fn:replace ;
     rml:input [
         a rml:Input ;
-        rml:parameter grel:valueParam ;
+        rml:parameter rml-fn:input ;
         rml:inputValueMap [ rml:reference "name" ]
     ] , [
         a rml:Input ;
-        rml:parameter grel:param_find ;
+        rml:parameter rml-fn:find ;
         rml:inputValue " "
     ] , [
         a rml:Input ;
-        rml:parameter grel:param_replace ;
+        rml:parameter rml-fn:replacement ;
         rml:inputValue "-"
     ] .
 ```
@@ -183,7 +183,7 @@ When performing joins across heterogeneous data sources where foreign keys do no
 
 Because a child map (`rml:childMap`) and parent map (`rml:parentMap`) are defined in [[RML-Core]] as <a data-cite="RML-Core#dfn-expression-map">expression maps</a>, either can be specified as a [=Function-valued Expression Map=].
 
-The following example joins student records with their enrolled courses. In the child data source, the course identifier is stored in lowercase (e.g. `"cs101"`), whereas the parent data source stores course codes in uppercase (`"CS101"`). The join condition specifies an `rml:childMap` that executes `grel:toUppercase` on the child reference to match the parent `code`:
+The following example joins student records with their enrolled courses. In the child data source, the course identifier is stored in lowercase (e.g. `"cs101"`), whereas the parent data source stores course codes in uppercase (`"CS101"`). The join condition specifies an `rml:childMap` that executes `rml-fn:toUpperCase` on the child reference to match the parent `code`:
 
 <aside class="example" id="example-join-transformation" title="Joining with a Function-valued Child Map">
 <aside class="ex-mapping">
@@ -200,13 +200,13 @@ The following example joins student records with their enrolled courses. In the 
                 # Child map transforms lowercase 'course_code' to uppercase to match parent 'code'
                 rml:childMap [
                     rml:functionExecution [
-                        rml:function grel:toUppercase ;
+                        rml:function rml-fn:toUpperCase ;
                         rml:input [
-                            rml:parameter grel:valueParam ;
+                            rml:parameter rml-fn:input ;
                             rml:inputValueMap [ rml:reference "course_code" ]
                         ]
                     ] ;
-                    rml:return grel:stringOut
+                    rml:return rml-fn:stringOutput
                 ] ;
                 rml:parent "code"
             ]
