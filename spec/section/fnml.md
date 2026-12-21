@@ -88,13 +88,13 @@ is equivalent to:
     rml:functionExecution [
         rml:function rml-fn:IF ;
         rml:input [
-            rml:parameter rml-fn:boolParam ;
+            rml:parameter rml-fn:expressionParam ;
             rml:inputValueMap [
                 rml:functionExecution <#ConditionExecution> ;
                 rml:return rml-fn:boolOut
             ]
         ] , [
-            rml:parameter rml-fn:expressionParam ;
+            rml:parameter rml-fn:thenValue ;
             rml:inputValue "[Default Title]"
         ]
     ]
