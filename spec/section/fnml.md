@@ -65,7 +65,9 @@ As an alternative to adding <code>rml:condition</code> directly to <code>rml:Exp
 During the evaluation of an expression map for a logical iteration:
 1. The condition expression map is evaluated first.
 2. If the condition evaluates to `true` (`"true"^^xsd:boolean`), the expression map proceeds with its normal evaluation and term generation.
-3. If the condition evaluates to `false` (`"false"^^xsd:boolean`), evaluates to `null`, or produces an error, the expression map generates no value for that iteration, and term generation is omitted.
+1. The condition expression maps are evaluated first.
+2. If every condition evaluates to `true` (`"true"^^xsd:boolean`), the expression map proceeds with its normal evaluation and term generation.
+3. If any condition evaluates to `false` (`"false"^^xsd:boolean`), evaluates to `null`, or produces an error, the expression map generates no value for that iteration, and term generation is omitted.
 
 The `rml:condition` property is functionally equivalent to wrapping the expression map in a ternary conditional function execution (`rml-fn:IF`).
 
